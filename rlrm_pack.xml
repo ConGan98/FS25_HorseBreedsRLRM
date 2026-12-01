@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<rlrmPack name="Horse Breeds" author="Con_Gan" version="0.9.4.4">
+	<!-- RLRM finds this file in every loaded mod and loads the breeds from it (scripts/bridge/RLMapBridge.lua) -->
+	<animals path="animals.xml"/>
+	<fillTypes path="fillTypes.xml"/>
+	<translations prefix="translations/translation"/>
+</rlrmPack>

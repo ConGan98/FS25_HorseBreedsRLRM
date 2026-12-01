@@ -1,0 +1,36 @@
+# OS / editor cruft
+desktop.ini
+Thumbs.db
+ehthumbs.db
+.DS_Store
+*~
+*.bak
+*.tmp
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Build output (zip the folder contents to ship; don't commit the zip)
+*.zip
+
+# Mod-site release copy (not part of the mod / repo)
+website_description.txt
+
+# Build scripts and their output (hair, sizes, ages, store pictures, notes in blender/MODDERS.md) - not part
+# of the mod
+blender/
+*.blend
+*.blend1
+*.blend2
+__pycache__/
+*.pyc
+
+# GIANTS Editor test copies (hbhusb_*, hbflip_*, hbtest_*): made and deleted by the test scripts, never shipped
+models/horse/hb*
+shaders/hb*
+
+# Exporter and game logs
+*.log
+*_export_log.txt

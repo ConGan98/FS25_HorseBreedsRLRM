@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RLRM Horse Breeds Pack: the saddle and the reins follow the horse's body build (no other change to the engine's default material), written by blender/horse_fields.py - edit that, not this file -->
+<CustomShader version="5">
+    <Parameters>
+        <Parameter name="hbBuild"  target="hbBuild"  type="float4" group="base" defaultValue="0 0 0 0" minValue="-1 -1 -1 -1" maxValue="1 1 1 1" description="RLRM Horse Breeds body build: X width, Y depth, Z bone, W quarters (factor - 1, set per horse by Script/BodyShape.lua)"/>
+        <Parameter name="hbBuild2" target="hbBuild2" type="float4" group="base" defaultValue="0 0 0 0" minValue="-1 -1 -1 -1" maxValue="1 1 1 1" description="RLRM Horse Breeds body build: X neck (factor - 1), Y stallion amount 0..1"/>
+    </Parameters>
+    <UvUsages>
+        <UvUsage textureName="baseMap"   uvType="uv0" uvScale="1.0"/>
+        <UvUsage textureName="normalMap" uvType="uv0" uvScale="1.0"/>
+        <UvUsage textureName="glossMap"  uvType="uv0" uvScale="1.0"/>
+    </UvUsages>
+    <VertexAttributes>
+        <VertexAttribute name="uv2" group="base"/>
+        <VertexAttribute name="uv3" group="base"/>
+        <VertexAttribute name="color" group="base"/>
+    </VertexAttributes>
+    <LodLevel startDistance="0">
+        <CodeInjections>
+            <CodeInjection position="OBJECT_PARAMETERS">
+<![CDATA[
+float4 hbBuild;  // RLRM Horse Breeds: (w, d, b, q) - 1
+float4 hbBuild2; // RLRM Horse Breeds: (n - 1, stallion, 0, 0)
+]]>
+            </CodeInjection>
+            <CodeInjection position="LIB_FUNCTION_VS">
+<![CDATA[
+// RLRM Horse Breeds Pack: body builds (blender/horse_fields.py writes the fields into the models).
+// Per vertex, how far it moves per unit of each factor, in its bind pose:
+//   texCoords2  x: width (w) sideways, y: depth (d) up
+//   texCoords3 and color.rgb - 0.5, by region (color.a):
+//     0  the legs and quarters: q sideways, q front-back, b sideways, b front-back, b up
+//     1  the neck and head: the neck field n (x, y, z), the crest as a share of it (its width at half its
+//        depth), the jowl (sideways)
+// hbBuild = (w, d, b, q) - 1; hbBuild2 = (n - 1, the stallion amount, 0, 0). All 0: the base game's horse.
+float3 hbBuildPosition(float3 p, float2 f0, float2 f1, float4 c, ObjectParameters& object)
+{
+    float4 k = object.hbBuild;
+    float n = object.hbBuild2.x;
+    float s = object.hbBuild2.y;
+    float3 a = float3(f1.x, f1.y, c.x - 0.5);
+    float a3 = c.y - 0.5;
+    float a4 = c.z - 0.5;
+    float3 legs = float3(a.x * k.w + a.z * k.z, a4 * k.z, a.y * k.w + a3 * k.z);
+    float3 neck = a * n + (float3(0.5 * a.x, a.y, a.z) * a3 + float3(a4, 0.0, 0.0)) * s;
+    return p + float3(f0.x * k.x, f0.y * k.y, 0.0) + lerp(legs, neck, c.w);
+}
+]]>
+            </CodeInjection>
+            <CodeInjection position="GET_POSITION_VS">
+<![CDATA[
+{
+    float3 mBuilt = hbBuildPosition(In.position.xyz, In.texCoords2.xy, In.texCoords3.xy, In.color.rgba, object);
+    #if defined( SKINNING )
+        return skinPoint(mBuilt, In, instance, object);
+    #else
+        return mBuilt;
+    #endif
+}
+]]>
+            </CodeInjection>
+            <CodeInjection position="GET_PREV_POSITION_VS">
+<![CDATA[
+{
+    float3 mBuilt = hbBuildPosition(In.position.xyz, In.texCoords2.xy, In.texCoords3.xy, In.color.rgba, object);
+    #if defined( SKINNING )
+        return skinPrevPoint(mBuilt, In, instance, object);
+    #else
+        return mBuilt;
+    #endif
+}
+]]>
+            </CodeInjection>
+        </CodeInjections>
+    </LodLevel>
+</CustomShader>
