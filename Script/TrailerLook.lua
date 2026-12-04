@@ -13,7 +13,9 @@
 --     (HorseBreedsData.trailer: one frame of its idle clip, held), then show the horse's coat (its RLRM
 --     variation), its hair (Script/HairStyles.lua) and its look (Script/BodyShape.lua: build, a stallion's neck,
 --     markings)
--- Only the pack's models (the shapes on its shader); other animals are left to the base game. No state of its own:
+-- A donkey (HorseBreedsData.donkeys: its own models, not on the pack's shader) is posed and shown in its own coat
+-- only (it has none of the horses' hair styles, builds or markings).
+-- Only the pack's models (the shapes on its shader) and donkeys; other animals are left to the base game. No state of its own:
 -- RLRM keeps a trailer's horses with their identity on every machine, so every player sees the same.
 --
 -- Installed when sourced: the vehicle types copy LivestockTrailer's functions when they are finalized, after
@@ -95,10 +97,19 @@ local function showCoat(node, variations, animal)
 end
 
 
---- Pose `node` and show `animal`'s coat (from `visual`, its visual by age), hair and look on it. `owner` keeps the
---- hair node cache (a trailer slot).
+-- one of the pack's donkeys
+local function isDonkey(animal)
+    if animal == nil or animal.getSubType == nil or HorseBreedsData.donkeys == nil then return false end
+    local subType = animal:getSubType()
+    return subType ~= nil and HorseBreedsData.donkeys[subType.name] ~= nil
+end
+
+
+--- Pose `node` and show `animal`'s coat (from `visual`, its visual by age), hair and look on it (a donkey: its coat
+--- only). `owner` keeps the hair node cache (a trailer slot).
 function HorseBreedsTrailer.show(node, animal, visual, owner)
-    if not isPackModel(node) then return end
+    local donkey = isDonkey(animal)
+    if not donkey and not isPackModel(node) then return end
     HorseBreedsTrailer.pose(node)
     if animal == nil or visual == nil then return end
 
@@ -108,6 +119,7 @@ function HorseBreedsTrailer.show(node, animal, visual, owner)
     if animalSystem:getVisualByAge(animal:getSubTypeIndex(), animal:getAge()) ~= visual then return end
 
     showCoat(node, visual.visualAnimal ~= nil and visual.visualAnimal.variations or nil, animal)
+    if donkey then return end
     local styles = HorseBreedsHair.getAnimalStyles(animal)
     if styles ~= nil then
         HorseBreedsHair.show(HorseBreedsHair.getNodes(owner or {}, node), styles)

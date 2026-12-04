@@ -4,17 +4,21 @@
 
 <h1 align="center">FS25 Horse Breeds for RLRM</h1>
 
-A breed pack for **Realistic Livestock – Ritter (RLRM)** that adds **12 real-world horse breeds**, each
-born in its own real coat colours, at its own size, and with balanced stats: weight, price, feed and how
-much riding it needs. Foals grow up through four stages, from a long-legged newborn to the grown horse,
-stallions grow a stallion's crested neck, and every horse has its own white markings: a star or a blaze,
-white socks or stockings, and on some breeds a roan, piebald or spotted coat.
+A breed pack for **Realistic Livestock – Ritter (RLRM)** that adds **12 real-world horse breeds** and
+**2 donkey breeds**. The game has no donkey animal, so the donkeys are added as horse breeds that can't be
+ridden: they work as horses, with the limits listed under [Donkeys](#donkeys).
+
+Each horse breed is born in its own real coat colours, at its own size, and with balanced stats: weight,
+price, feed and how much riding it needs. Foals grow up through four stages, from a long-legged newborn to
+the grown horse, stallions grow a stallion's crested neck, and every horse has its own white markings: a
+star or a blaze, white socks or stockings, and on some breeds a roan, piebald or spotted coat.
 
 > **The breeds are built on Giants' existing horse model.** Every breed uses the base game's horse with
 > the base game's 8 coats (grey, pinto, palomino, chestnut, bay, black, seal brown and dun), scaled to the
 > breed's size, with the pack's own manes, tails and leg feathers, and reshaped into foals and yearlings.
 > Each breed is born only in the coats it really has, and each horse keeps its coat and its hair for life.
-> The white markings and patterns are drawn on top of those coats by the pack's own shader.
+> The white markings and patterns are drawn on top of those coats by the pack's own shader. The donkeys have
+> their own models, rigged onto the same horse skeleton.
 
 ## Requirements
 
@@ -284,7 +288,59 @@ The pack's horses can be ridden from **2 years (24 months)**. A younger horse ha
 hired worker's riding task passes it by, it can't be unloaded from a trailer as a free horse, and it
 doesn't lose fitness for not being ridden. RLRM's own horses are not changed.
 
-## Known limits (0.9.2)
+## Donkeys
+
+Two donkey breeds, each as a **jenny** (female) and a **jack** (male):
+
+<p align="center">
+  <img src="images/donkeys.png" alt="The Irish Donkey and the Poitou Donkey as the store shows them" width="360"/>
+</p>
+
+<!-- BEGIN donkey table -->
+| Breed | Height | Coats | Jenny / Jack | Feed | Buy → Sell (jenny, 3 yrs) |
+|-------|--------|-------|-------------:|-----:|--------------------------:|
+| Irish Donkey | 1.04 m (10.1 hh) | grey dun, light grey, brown, black, skewbald, skewbald brown | 190 / 210 kg | 145 | 700 → 700 |
+| Poitou Donkey | 1.41 m (13.3 hh) | bay, black | 400 / 450 kg | 305 | 2500 → 2500 |
+<!-- END donkey table -->
+
+- **Irish Donkey**: the small, hardy donkey of Irish farms. It's mostly grey-dun with the dark cross on its
+  shoulders, but also comes in light grey, brown, black and skewbald (grey or brown with white).
+- **Poitou Donkey**: the rare giant donkey of western France. It has a long shaggy coat (bay-brown or black),
+  a big head and heavy bone.
+
+### Donkeys work as horses, with limits
+
+> **To the game, a donkey is a horse.** Neither FS25 nor RLRM has a donkey animal, so the pack adds the
+> donkeys as breeds of the horse, the same way as its horse breeds, with their own models and some horse
+> features turned off. Anything not listed as different below works just as it does for a horse.
+
+**The same as a horse:**
+
+- **They're listed with the horses.** In the animal dealer, the animal screen and RLRM's menus they're
+  among the horses, not a separate animal.
+- **They live with horses.** They use the horses' paddocks and stables, can share a pen with horses, and eat
+  the horses' feed. There's no donkey-only building.
+- **RLRM's horse rules apply.** Health, weight, ageing, getting dirty and being cleaned, buying, selling and
+  moving them in a livestock trailer all work as for a horse.
+- **They move like horses.** They use the horse's animations (walking, trotting, cantering, grazing, lying
+  down) in a donkey's body, and the horse's footstep and chewing sounds.
+- **They grow up like foals.** They go through the same four stages (newborn foal, foal, yearling, grown),
+  each with its own model, walk and trailer look.
+
+**Different from a horse (the limits):**
+
+- **They can't be ridden.** There's no ride prompt, the hired worker's riding task passes them by, and they
+  have no riding need. The animal screen shows only their cleanliness. A healthy, clean donkey sells for its
+  full price without ever being ridden.
+- **They breed only with donkeys.** Jennies and jacks can breed from 17 months, and a jenny carries her foal for
+  12 months. RLRM pairs her only with a donkey jack, so there are no mules.
+- **They don't get the horses' hair styles, builds, markings or stallion's neck.** Each donkey keeps its coat
+  for life and has a short upright mane and a tufted tail. The Poitou's long coat moves with its body.
+- **They bray.** The game has no donkey sound, so the pack brings its own: seven brays cut from recordings
+  of real donkeys. The big Poitou's bray is lower and a foal's is higher and shorter. A bray lasts up to
+  13 seconds, so donkeys call less often than horses.
+
+## Known limits
 
 - The hair is generated, not hand-sculpted: good from riding and paddock distance, plainer close up.
 - On a grey horse the white markings hardly show (as on a real one), and a grey is never roan or spotted.
@@ -296,6 +352,11 @@ doesn't lose fitness for not being ridden. RLRM's own horses are not changed.
   for a moment.
 - The rider keeps the player's size, so on a pony your legs hang a little lower, and on a heavy horse a
   little higher, than on the base horse.
+- Donkeys are horses to the game, with the limits listed under [Donkeys](#donkeys-work-as-horses-with-limits):
+  they're listed among the horses, move with the horse's animations and footsteps, and can't be ridden.
+  There are no mules.
+- The brays come from three recorded donkeys, so a herd repeats the same few calls.
+- The store shows one picture per donkey breed and age, in its first coat.
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
@@ -304,3 +365,15 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 - Breed selection, stats and configuration by **Con_Gan**.
 - Built for **Realistic Livestock – Ritter**. The horse model and coats are Giants assets; the store pictures
   are rendered from them.
+- The donkeys are built from a free-to-use donkey model, rigged onto the base game's horse skeleton so they
+  move with its animations. Their mane, tail and the Poitou's long coat use the hair picture of the base
+  game's Highland cattle.
+- The donkeys' brays are cut from free recordings on Wikimedia Commons:
+  - *A donkey is braying in his enclosure in south of France* by **felix-blume**, CC0 (public domain),
+    first published on [Freesound](https://freesound.org/people/felix.blume/sounds/157763/).
+  - *Домашний Осёл, Киприотский* (a domestic donkey in Cyprus) by **Warper up**,
+    [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The pack's cut and levelled copies of it
+    (`models/horse/sounds/donkeyBray_04.ogg` to `_06.ogg`) are under the same licence.
+  - The donkey bray from Neumann C, Agil M, Widdig A, Engelhardt A (2013), *Personality of Wild Male Crested
+    Macaques (Macaca nigra)*, PLOS ONE, [doi:10.1371/journal.pone.0069383](https://doi.org/10.1371/journal.pone.0069383),
+    [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/).

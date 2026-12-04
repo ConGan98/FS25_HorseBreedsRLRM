@@ -53,5 +53,19 @@
 		<text name="fillType_stallion_shire" text="Shire Stallion"/>
 		<text name="fillType_horse_percheron" text="Percheron Mare"/>
 		<text name="fillType_stallion_percheron" text="Percheron Stallion"/>
+		<!-- Donkeys: breed names, breed info, fill type titles (JENNY_* = jenny, JACK_* = jack) -->
+		<text name="breed_irish_donkey" text="Irish Donkey"/>
+		<text name="breed_desc_irish_donkey" text="The donkey of Irish farms - small, hardy and content on poor grazing. Mostly grey-dun with a dark cross on the shoulders. Can't be ridden."/>
+		<text name="fillType_jenny_irish" text="Irish Donkey Jenny"/>
+		<text name="fillType_jack_irish" text="Irish Donkey Jack"/>
+		<text name="breed_poitou_donkey" text="Poitou Donkey"/>
+		<text name="breed_desc_poitou_donkey" text="Rare giant donkey from western France with a long shaggy coat, a big head and heavy bone. Expensive. Can't be ridden."/>
+		<text name="fillType_jenny_poitou" text="Poitou Donkey Jenny"/>
+		<text name="fillType_jack_poitou" text="Poitou Donkey Jack"/>
+		<!-- Donkeys: their purchase-menu lines -->
+		<text name="hb_donkeyFeed" text="Donkeys like hay, oat and sorghum."/>
+		<text name="hb_donkeySale" text="Donkeys can't be ridden: a healthy, clean donkey sells for its full price."/>
+		<text name="hb_jennyReproduction" text="Jennies that are healthy and older than 17 months can reproduce, with donkey jacks only. A jenny carries her foal for 12 months."/>
+		<text name="hb_jackReproduction" text="Jacks sire foals with jennies only - a donkey doesn't breed with horses."/>
 	</texts>
 </l10n>

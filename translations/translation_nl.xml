@@ -53,5 +53,19 @@
 		<text name="fillType_stallion_shire" text="Shire hengst"/>
 		<text name="fillType_horse_percheron" text="Percheron merrie"/>
 		<text name="fillType_stallion_percheron" text="Percheron hengst"/>
+		<!-- Donkeys: breed names, breed info, fill type titles (JENNY_* = jenny, JACK_* = jack) -->
+		<text name="breed_irish_donkey" text="Ierse ezel"/>
+		<text name="breed_desc_irish_donkey" text="De ezel van de Ierse boerderijen - klein, gehard en tevreden met schrale weide. Meestal muisgrijs met een donker schouderkruis. Niet te berijden."/>
+		<text name="fillType_jenny_irish" text="Ierse ezel (merrie)"/>
+		<text name="fillType_jack_irish" text="Ierse ezel (hengst)"/>
+		<text name="breed_poitou_donkey" text="Poitou-ezel"/>
+		<text name="breed_desc_poitou_donkey" text="Zeldzame reuzenezel uit West-Frankrijk met een lange, ruige vacht, een groot hoofd en zwaar beenwerk. Duur. Niet te berijden."/>
+		<text name="fillType_jenny_poitou" text="Poitou-ezel (merrie)"/>
+		<text name="fillType_jack_poitou" text="Poitou-ezel (hengst)"/>
+		<!-- Donkeys: their purchase-menu lines -->
+		<text name="hb_donkeyFeed" text="Ezels houden van hooi, haver en sorghum."/>
+		<text name="hb_donkeySale" text="Ezels zijn niet te berijden: een gezonde, schone ezel brengt de volle prijs op."/>
+		<text name="hb_jennyReproduction" text="Gezonde ezelmerries ouder dan 17 maanden kunnen zich voortplanten, alleen met ezelhengsten. Een ezelmerrie draagt haar veulen 12 maanden."/>
+		<text name="hb_jackReproduction" text="Ezelhengsten verwekken alleen veulens bij ezelmerries - een ezel paart niet met paarden."/>
 	</texts>
 </l10n>

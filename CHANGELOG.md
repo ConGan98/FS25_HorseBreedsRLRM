@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.10.0.0
+
+### Added
+- **Two donkey breeds: the Irish Donkey and the Poitou Donkey**, each as a jenny and a jack.
+  - The **Irish Donkey** is small and hardy. It's mostly grey-dun with the dark shoulder cross, but also comes
+    in light grey, brown, black and skewbald.
+  - The **Poitou Donkey** is the rare giant of western France, with a long shaggy coat in bay-brown or black.
+  - Donkeys live in the horses' paddocks and stables and eat their feed. They grow up through the same four
+    stages as the foals, each with its own model, walk and trailer look.
+  - Each donkey keeps its coat for life. It has a short upright mane and a tufted tail, and the Poitou's coat
+    moves with its body.
+  - Each breed has its own store picture at every age.
+- **Donkeys can't be ridden.** They have no ride prompt, the hired worker's riding task passes them by, and
+  they have no riding need.
+  - The animal screen shows only their cleanliness, not fitness or daily riding.
+  - A healthy, clean donkey sells for its full price.
+- **Donkeys breed only with donkeys.** Jennies and jacks can breed from 17 months, and a jenny carries her foal
+  for 12 months. There are no mules.
+- **Donkeys bray.** The game has no donkey sound, so the pack brings seven brays cut from free recordings of
+  real donkeys (credits in the README). The Poitou's bray is lower and a foal's is higher and shorter, and
+  donkeys call less often than horses because a bray is long.
+
+### Fixed
+- **White markings no longer cover a horse's eyes.** On a leopard Quarter Horse or a spotted Cob the eyes could
+  be painted white like the coat, or half covered by a spot, because the pack draws its markings by where they
+  fall on the body. The eyes now always keep their own colour, whatever the coat, pattern or face marking.
+
 ## 0.9.4.4
 
 ### Changed

@@ -122,5 +122,26 @@
 			<economy pricePerLiter="5350"/>
 			<image hud="$dataS/menu/hud/fillTypes/hud_fill_horse.png"/>
 		</fillType>
+		<!-- the donkeys: JENNY_* = jenny, JACK_* = jack -->
+		<fillType name="JENNY_IRISH" title="$l10n_fillType_jenny_irish" showOnPriceTable="false">
+			<physics massPerLiter="190" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="600"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_horse.png"/>
+		</fillType>
+		<fillType name="JACK_IRISH" title="$l10n_fillType_jack_irish" showOnPriceTable="false">
+			<physics massPerLiter="210" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="700"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_horse.png"/>
+		</fillType>
+		<fillType name="JENNY_POITOU" title="$l10n_fillType_jenny_poitou" showOnPriceTable="false">
+			<physics massPerLiter="400" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="2100"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_horse.png"/>
+		</fillType>
+		<fillType name="JACK_POITOU" title="$l10n_fillType_jack_poitou" showOnPriceTable="false">
+			<physics massPerLiter="450" maxPhysicalSurfaceAngle="0"/>
+			<economy pricePerLiter="2550"/>
+			<image hud="$dataS/menu/hud/fillTypes/hud_fill_horse.png"/>
+		</fillType>
 	</fillTypes>
 </map>

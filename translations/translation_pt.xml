@@ -53,5 +53,19 @@
 		<text name="fillType_stallion_shire" text="Garanhão Shire"/>
 		<text name="fillType_horse_percheron" text="Égua Percheron"/>
 		<text name="fillType_stallion_percheron" text="Garanhão Percheron"/>
+		<!-- Donkeys: breed names, breed info, fill type titles (JENNY_* = jenny, JACK_* = jack) -->
+		<text name="breed_irish_donkey" text="Burro irlandês"/>
+		<text name="breed_desc_irish_donkey" text="O burro das quintas irlandesas - pequeno, rústico e contente com pastos pobres. Quase sempre pardo-acinzentado com uma cruz escura nas espáduas. Não se monta."/>
+		<text name="fillType_jenny_irish" text="Burro irlandês (jumenta)"/>
+		<text name="fillType_jack_irish" text="Burro irlandês (jumento)"/>
+		<text name="breed_poitou_donkey" text="Burro de Poitou"/>
+		<text name="breed_desc_poitou_donkey" text="Burro gigante e raro do oeste de França, de pelo comprido e desgrenhado, cabeça grande e ossatura forte. Caro. Não se monta."/>
+		<text name="fillType_jenny_poitou" text="Burro de Poitou (jumenta)"/>
+		<text name="fillType_jack_poitou" text="Burro de Poitou (jumento)"/>
+		<!-- Donkeys: their purchase-menu lines -->
+		<text name="hb_donkeyFeed" text="Os burros gostam de feno, aveia e sorgo."/>
+		<text name="hb_donkeySale" text="Os burros não se montam: um burro saudável e limpo vende-se pelo preço total."/>
+		<text name="hb_jennyReproduction" text="Jumentas saudáveis com mais de 17 meses podem reproduzir-se, só com jumentos. Uma jumenta gesta a cria durante 12 meses."/>
+		<text name="hb_jackReproduction" text="Os jumentos só geram crias com jumentas - um burro não cruza com cavalos."/>
 	</texts>
 </l10n>

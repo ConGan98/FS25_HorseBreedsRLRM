@@ -509,16 +509,24 @@ globals.gGloss = float4(0.0,1.0,0.0,0.0);
             </CodeInjection>
             <CodeInjection position="POST_DIFFUSE_COLOR_FS">
 <![CDATA[
-    // RLRM Horse Breeds: recolour (a piebald from the pinto), then the white markings and the pattern
+    // RLRM Horse Breeds: recolour (a piebald from the pinto), then the white markings and the pattern; the
+    // eyes (the body's own uv islands in the coat tile, the same in every coat) keep their colour
+    float hbKeep = 1.0;
+    if (object.hbHair.w < 0.5) {
+        float2 hbUV = In.vs.glossmapTexCoords;
+        if (hbUV.x > 0.800 && hbUV.x < 0.985 && hbUV.y > 0.905 && hbUV.y < 0.990) {
+            hbKeep = 0.0;
+        }
+    }
     if (object.hbTint.w > 0.0) {
         float hbWhiteness = smoothstep(0.30, 0.50, min(diffuseColor.r, min(diffuseColor.g, diffuseColor.b)));
         float hbLum = dot(diffuseColor, float3(0.30, 0.59, 0.11));
-        diffuseColor = lerp(diffuseColor, object.hbTint.rgb * (0.4 + hbLum * 6.0), object.hbTint.w * (1.0 - hbWhiteness));
+        diffuseColor = lerp(diffuseColor, object.hbTint.rgb * (0.4 + hbLum * 6.0), object.hbTint.w * (1.0 - hbWhiteness) * hbKeep);
     }
     {
         float2 hbMark = hbMarks(In.vs.hbPos, In.vs.hbNrm, object);
         float3 hbWhite = lerp(float3(0.66, 0.65, 0.62), float3(0.5, 0.33, 0.3), hbMark.y * 0.6);
-        diffuseColor = lerp(diffuseColor, hbWhite, hbMark.x);
+        diffuseColor = lerp(diffuseColor, hbWhite, hbMark.x * hbKeep);
     }
 
 #if defined( DIRT_ENABLED )

@@ -53,5 +53,19 @@
 		<text name="fillType_stallion_shire" text="Жеребец (Шайр)"/>
 		<text name="fillType_horse_percheron" text="Кобыла (Першерон)"/>
 		<text name="fillType_stallion_percheron" text="Жеребец (Першерон)"/>
+		<!-- Donkeys: breed names, breed info, fill type titles (JENNY_* = jenny, JACK_* = jack) -->
+		<text name="breed_irish_donkey" text="Ирландский осёл"/>
+		<text name="breed_desc_irish_donkey" text="Осёл ирландских ферм - небольшой, выносливый, довольствуется скудным пастбищем. Чаще серый с тёмным крестом на плечах. Не для езды."/>
+		<text name="fillType_jenny_irish" text="Ирландский осёл (ослица)"/>
+		<text name="fillType_jack_irish" text="Ирландский осёл (осёл)"/>
+		<text name="breed_poitou_donkey" text="Пуатуский осёл"/>
+		<text name="breed_desc_poitou_donkey" text="Редкий гигантский осёл с запада Франции: длинная косматая шерсть, большая голова, крепкий костяк. Дорогой. Не для езды."/>
+		<text name="fillType_jenny_poitou" text="Пуатуский осёл (ослица)"/>
+		<text name="fillType_jack_poitou" text="Пуатуский осёл (осёл)"/>
+		<!-- Donkeys: their purchase-menu lines -->
+		<text name="hb_donkeyFeed" text="Ослы любят сено, овёс и сорго."/>
+		<text name="hb_donkeySale" text="На ослах не ездят: здоровый и чистый осёл продаётся по полной цене."/>
+		<text name="hb_jennyReproduction" text="Здоровые ослицы старше 17 месяцев могут размножаться, только с ослами. Ослица вынашивает ослёнка 12 месяцев."/>
+		<text name="hb_jackReproduction" text="Ослы дают потомство только с ослицами - осёл не скрещивается с лошадьми."/>
 	</texts>
 </l10n>

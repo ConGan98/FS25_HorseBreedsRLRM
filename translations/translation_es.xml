@@ -53,5 +53,19 @@
 		<text name="fillType_stallion_shire" text="Semental Shire"/>
 		<text name="fillType_horse_percheron" text="Yegua Percherón"/>
 		<text name="fillType_stallion_percheron" text="Semental Percherón"/>
+		<!-- Donkeys: breed names, breed info, fill type titles (JENNY_* = jenny, JACK_* = jack) -->
+		<text name="breed_irish_donkey" text="Burro irlandés"/>
+		<text name="breed_desc_irish_donkey" text="El burro de las granjas irlandesas - pequeño, resistente y conforme con pastos pobres. Casi siempre pardo grisáceo con una cruz oscura en la cruz. No se puede montar."/>
+		<text name="fillType_jenny_irish" text="Burro irlandés (burra)"/>
+		<text name="fillType_jack_irish" text="Burro irlandés (garañón)"/>
+		<text name="breed_poitou_donkey" text="Burro de Poitou"/>
+		<text name="breed_desc_poitou_donkey" text="Burro gigante y raro del oeste de Francia, de pelo largo y lanudo, cabeza grande y huesos fuertes. Caro. No se puede montar."/>
+		<text name="fillType_jenny_poitou" text="Burro de Poitou (burra)"/>
+		<text name="fillType_jack_poitou" text="Burro de Poitou (garañón)"/>
+		<!-- Donkeys: their purchase-menu lines -->
+		<text name="hb_donkeyFeed" text="A los burros les gustan el heno, la avena y el sorgo."/>
+		<text name="hb_donkeySale" text="Los burros no se pueden montar: un burro sano y limpio se vende por su precio completo."/>
+		<text name="hb_jennyReproduction" text="Las burras sanas de más de 17 meses pueden reproducirse, solo con garañones. Una burra gesta su cría 12 meses."/>
+		<text name="hb_jackReproduction" text="Los garañones solo engendran crías con burras: un burro no se cruza con caballos."/>
 	</texts>
 </l10n>

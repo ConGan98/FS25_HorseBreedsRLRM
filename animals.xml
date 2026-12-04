@@ -17,6 +17,10 @@
 	  3. health#ridingThreshold is the breed's riding need: the share of the daily riding a horse needs to
 	     keep its fitness (base game 0.4).
 	  4. Mare first, then stallion: RLRM picks a foal's subType by index (mare + 1 = stallion).
+  5. The donkeys (Irish Donkey, Poitou Donkey) are HORSE subTypes too, so they share the horses'
+     paddocks and stables: a jenny + jack per breed (jenny first), each on its own models by age, with no
+     <rideable> (they can't be ridden; ridingThreshold 0: no riding need). <breedingGroups> puts them in a
+     group of their own (HB_DONKEYS, RLRM's bridge): a donkey only breeds with donkeys.
 -->
 <animals>
 	<!-- Replace the HORSE model config with ours (base 1-8 + a breed slot per size) -->
@@ -37,6 +41,8 @@
 		<breed name="CLYDESDALE" displayName="$l10n_breed_clydesdale" markerColour="0.5 0.3 0.15"/>
 		<breed name="SHIRE" displayName="$l10n_breed_shire" markerColour="0.15 0.12 0.1"/>
 		<breed name="PERCHERON" displayName="$l10n_breed_percheron" markerColour="0.55 0.55 0.55"/>
+		<breed name="IRISH_DONKEY" displayName="$l10n_breed_irish_donkey" markerColour="0.55 0.53 0.5"/>
+		<breed name="POITOU_DONKEY" displayName="$l10n_breed_poitou_donkey" markerColour="0.2 0.15 0.12"/>
 	</breeds>
 
 	<animal type="HORSE">
@@ -1360,5 +1366,215 @@
 				<manure><key ageMonth="0" value="29"/><key ageMonth="18" value="291"/></manure>
 			</output>
 		</subType>
+
+		<!-- ===== DONKEY Irish Donkey | 1.04 m | coats: grey_dun, light_grey, brown, black, skewbald, skewbald_brown ===== -->
+		<subType subType="JENNY_IRISH" fillTypeName="JENNY_IRISH" gender="female" minWeight="17" targetWeight="190" maxWeight="340" breed="IRISH_DONKEY">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="25" image="store/donkeyIrishNewborn.dds" canBeBought="true"><!-- newborn -->
+					<description>$l10n_breed_desc_irish_donkey</description>
+					<description>$l10n_hb_donkeySale</description>
+					<description>$l10n_hb_donkeyFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_hb_jennyReproduction</description>
+					<textureIndexes><value>1</value><value>2</value><value>3</value><value>4</value><value>5</value><value>6</value></textureIndexes>
+				</visual>
+				<visual minAge="4" visualAnimalIndex="26" image="store/donkeyIrishFoal.dds" canBeBought="true"><!-- foal -->
+					<description>$l10n_breed_desc_irish_donkey</description>
+					<description>$l10n_hb_donkeySale</description>
+					<description>$l10n_hb_donkeyFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_hb_jennyReproduction</description>
+					<textureIndexes><value>1</value><value>2</value><value>3</value><value>4</value><value>5</value><value>6</value></textureIndexes>
+				</visual>
+				<visual minAge="12" visualAnimalIndex="27" image="store/donkeyIrishYearling.dds" canBeBought="true"><!-- yearling -->
+					<description>$l10n_breed_desc_irish_donkey</description>
+					<description>$l10n_hb_donkeySale</description>
+					<description>$l10n_hb_donkeyFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_hb_jennyReproduction</description>
+					<textureIndexes><value>1</value><value>2</value><value>3</value><value>4</value><value>5</value><value>6</value></textureIndexes>
+				</visual>
+				<visual minAge="24" visualAnimalIndex="28" image="store/donkeyIrish.dds" canBeBought="true"><!-- grown -->
+					<description>$l10n_breed_desc_irish_donkey</description>
+					<description>$l10n_hb_donkeySale</description>
+					<description>$l10n_hb_donkeyFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_hb_jennyReproduction</description>
+					<textureIndexes><value>1</value><value>2</value><value>3</value><value>4</value><value>5</value><value>6</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="17" durationMonth="12" minHealthFactor="0.75"/>
+			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0"/>
+			<buyPrice><key ageMonth="0" value="70"/><key ageMonth="36" value="700"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="60"/><key ageMonth="36" value="700"/><key ageMonth="60" value="750"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="150"/><key ageMonth="12" value="290"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="2"/><key ageMonth="18" value="39"/></straw>
+				<water><key ageMonth="0" value="5"/><key ageMonth="18" value="24"/></water>
+				<food><key ageMonth="0" value="18"/><key ageMonth="18" value="145"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="7"/><key ageMonth="18" value="73"/></manure>
+			</output>
+		</subType>
+		<subType subType="JACK_IRISH" fillTypeName="JACK_IRISH" gender="male" minWeight="18" targetWeight="210" maxWeight="365" breed="IRISH_DONKEY">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="25" image="store/donkeyIrishNewborn.dds" canBeBought="true"><!-- newborn -->
+					<description>$l10n_breed_desc_irish_donkey</description>
+					<description>$l10n_hb_donkeySale</description>
+					<description>$l10n_hb_donkeyFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_hb_jackReproduction</description>
+					<textureIndexes><value>1</value><value>2</value><value>3</value><value>4</value><value>5</value><value>6</value></textureIndexes>
+				</visual>
+				<visual minAge="4" visualAnimalIndex="26" image="store/donkeyIrishFoal.dds" canBeBought="true"><!-- foal -->
+					<description>$l10n_breed_desc_irish_donkey</description>
+					<description>$l10n_hb_donkeySale</description>
+					<description>$l10n_hb_donkeyFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_hb_jackReproduction</description>
+					<textureIndexes><value>1</value><value>2</value><value>3</value><value>4</value><value>5</value><value>6</value></textureIndexes>
+				</visual>
+				<visual minAge="12" visualAnimalIndex="27" image="store/donkeyIrishYearling.dds" canBeBought="true"><!-- yearling -->
+					<description>$l10n_breed_desc_irish_donkey</description>
+					<description>$l10n_hb_donkeySale</description>
+					<description>$l10n_hb_donkeyFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_hb_jackReproduction</description>
+					<textureIndexes><value>1</value><value>2</value><value>3</value><value>4</value><value>5</value><value>6</value></textureIndexes>
+				</visual>
+				<visual minAge="24" visualAnimalIndex="28" image="store/donkeyIrish.dds" canBeBought="true"><!-- grown -->
+					<description>$l10n_breed_desc_irish_donkey</description>
+					<description>$l10n_hb_donkeySale</description>
+					<description>$l10n_hb_donkeyFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_hb_jackReproduction</description>
+					<textureIndexes><value>1</value><value>2</value><value>3</value><value>4</value><value>5</value><value>6</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="17" supported="false"/>
+			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0"/>
+			<buyPrice><key ageMonth="0" value="90"/><key ageMonth="36" value="850"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="70"/><key ageMonth="36" value="750"/><key ageMonth="60" value="850"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="140"/><key ageMonth="12" value="280"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="2"/><key ageMonth="18" value="38"/></straw>
+				<water><key ageMonth="0" value="5"/><key ageMonth="18" value="23"/></water>
+				<food><key ageMonth="0" value="18"/><key ageMonth="18" value="141"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="7"/><key ageMonth="18" value="70"/></manure>
+			</output>
+		</subType>
+
+		<!-- ===== DONKEY Poitou Donkey | 1.41 m | coats: poitou_bay, poitou_black ===== -->
+		<subType subType="JENNY_POITOU" fillTypeName="JENNY_POITOU" gender="female" minWeight="36" targetWeight="400" maxWeight="720" breed="POITOU_DONKEY">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="29" image="store/donkeyPoitouNewborn.dds" canBeBought="true"><!-- newborn -->
+					<description>$l10n_breed_desc_poitou_donkey</description>
+					<description>$l10n_hb_donkeySale</description>
+					<description>$l10n_hb_donkeyFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_hb_jennyReproduction</description>
+					<textureIndexes><value>7</value><value>8</value></textureIndexes>
+				</visual>
+				<visual minAge="4" visualAnimalIndex="30" image="store/donkeyPoitouFoal.dds" canBeBought="true"><!-- foal -->
+					<description>$l10n_breed_desc_poitou_donkey</description>
+					<description>$l10n_hb_donkeySale</description>
+					<description>$l10n_hb_donkeyFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_hb_jennyReproduction</description>
+					<textureIndexes><value>7</value><value>8</value></textureIndexes>
+				</visual>
+				<visual minAge="12" visualAnimalIndex="31" image="store/donkeyPoitouYearling.dds" canBeBought="true"><!-- yearling -->
+					<description>$l10n_breed_desc_poitou_donkey</description>
+					<description>$l10n_hb_donkeySale</description>
+					<description>$l10n_hb_donkeyFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_hb_jennyReproduction</description>
+					<textureIndexes><value>7</value><value>8</value></textureIndexes>
+				</visual>
+				<visual minAge="24" visualAnimalIndex="32" image="store/donkeyPoitou.dds" canBeBought="true"><!-- grown -->
+					<description>$l10n_breed_desc_poitou_donkey</description>
+					<description>$l10n_hb_donkeySale</description>
+					<description>$l10n_hb_donkeyFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_hb_jennyReproduction</description>
+					<textureIndexes><value>7</value><value>8</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="17" durationMonth="12" minHealthFactor="0.75"/>
+			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0"/>
+			<buyPrice><key ageMonth="0" value="250"/><key ageMonth="36" value="2500"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="200"/><key ageMonth="36" value="2500"/><key ageMonth="60" value="2750"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="250"/><key ageMonth="12" value="510"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="4"/><key ageMonth="18" value="68"/></straw>
+				<water><key ageMonth="0" value="8"/><key ageMonth="18" value="42"/></water>
+				<food><key ageMonth="0" value="38"/><key ageMonth="18" value="305"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="15"/><key ageMonth="18" value="152"/></manure>
+			</output>
+		</subType>
+		<subType subType="JACK_POITOU" fillTypeName="JACK_POITOU" gender="male" minWeight="38" targetWeight="450" maxWeight="785" breed="POITOU_DONKEY">
+			<visuals>
+				<visual minAge="0" visualAnimalIndex="29" image="store/donkeyPoitouNewborn.dds" canBeBought="true"><!-- newborn -->
+					<description>$l10n_breed_desc_poitou_donkey</description>
+					<description>$l10n_hb_donkeySale</description>
+					<description>$l10n_hb_donkeyFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_hb_jackReproduction</description>
+					<textureIndexes><value>7</value><value>8</value></textureIndexes>
+				</visual>
+				<visual minAge="4" visualAnimalIndex="30" image="store/donkeyPoitouFoal.dds" canBeBought="true"><!-- foal -->
+					<description>$l10n_breed_desc_poitou_donkey</description>
+					<description>$l10n_hb_donkeySale</description>
+					<description>$l10n_hb_donkeyFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_hb_jackReproduction</description>
+					<textureIndexes><value>7</value><value>8</value></textureIndexes>
+				</visual>
+				<visual minAge="12" visualAnimalIndex="31" image="store/donkeyPoitouYearling.dds" canBeBought="true"><!-- yearling -->
+					<description>$l10n_breed_desc_poitou_donkey</description>
+					<description>$l10n_hb_donkeySale</description>
+					<description>$l10n_hb_donkeyFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_hb_jackReproduction</description>
+					<textureIndexes><value>7</value><value>8</value></textureIndexes>
+				</visual>
+				<visual minAge="24" visualAnimalIndex="32" image="store/donkeyPoitou.dds" canBeBought="true"><!-- grown -->
+					<description>$l10n_breed_desc_poitou_donkey</description>
+					<description>$l10n_hb_donkeySale</description>
+					<description>$l10n_hb_donkeyFeed</description>
+					<description>$l10n_animal_descriptionWater</description>
+					<description>$l10n_hb_jackReproduction</description>
+					<textureIndexes><value>7</value><value>8</value></textureIndexes>
+				</visual>
+			</visuals>
+			<reproduction minAgeMonth="17" supported="false"/>
+			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0"/>
+			<buyPrice><key ageMonth="0" value="320"/><key ageMonth="36" value="3000"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="250"/><key ageMonth="36" value="2700"/><key ageMonth="60" value="3000"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="250"/><key ageMonth="12" value="500"/></transportPrice>
+			<input>
+				<straw><key ageMonth="0" value="4"/><key ageMonth="18" value="67"/></straw>
+				<water><key ageMonth="0" value="8"/><key ageMonth="18" value="42"/></water>
+				<food><key ageMonth="0" value="37"/><key ageMonth="18" value="300"/></food>
+			</input>
+			<output>
+				<manure><key ageMonth="0" value="15"/><key ageMonth="18" value="150"/></manure>
+			</output>
+		</subType>
 	</animal>
+
+	<!-- the donkeys breed with each other only (RLRM's bridge: a subType in a group pairs only within it) -->
+	<breedingGroups>
+		<group name="HB_DONKEYS">
+			<subType name="JENNY_IRISH"/>
+			<subType name="JACK_IRISH"/>
+			<subType name="JENNY_POITOU"/>
+			<subType name="JACK_POITOU"/>
+		</group>
+	</breedingGroups>
 </animals>

@@ -1,0 +1,10 @@
+The donkeys' brays (donkeyBray_01-07.ogg) are cut, filtered and levelled from free recordings on Wikimedia Commons:
+
+donkeyBray_01-03: "A donkey is braying in his enclosure in south of France" by felix-blume, CC0 1.0 (public domain).
+  https://freesound.org/people/felix.blume/sounds/157763/
+donkeyBray_04-06: "Домашний Осёл, Киприотский" (a domestic donkey in Cyprus) by Warper up, CC BY-SA 3.0
+  (https://creativecommons.org/licenses/by-sa/3.0/). These three cut and levelled copies are under CC BY-SA 3.0 too.
+  https://commons.wikimedia.org/wiki/File:Домашний_Осёл,_Киприотский.ogg
+donkeyBray_07: the donkey bray (audio S2) from Neumann C, Agil M, Widdig A, Engelhardt A (2013), "Personality of Wild
+  Male Crested Macaques (Macaca nigra)", PLOS ONE, doi:10.1371/journal.pone.0069383, CC BY 2.5
+  (https://creativecommons.org/licenses/by/2.5/).

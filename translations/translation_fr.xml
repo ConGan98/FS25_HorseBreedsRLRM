@@ -53,5 +53,19 @@
 		<text name="fillType_stallion_shire" text="Étalon Shire"/>
 		<text name="fillType_horse_percheron" text="Jument Percheron"/>
 		<text name="fillType_stallion_percheron" text="Étalon Percheron"/>
+		<!-- Donkeys: breed names, breed info, fill type titles (JENNY_* = jenny, JACK_* = jack) -->
+		<text name="breed_irish_donkey" text="Âne irlandais"/>
+		<text name="breed_desc_irish_donkey" text="L'âne des fermes irlandaises - petit, rustique et content d'un maigre pâturage. Souvent gris avec une croix sombre sur les épaules. Ne se monte pas."/>
+		<text name="fillType_jenny_irish" text="Âne irlandais (ânesse)"/>
+		<text name="fillType_jack_irish" text="Âne irlandais (baudet)"/>
+		<text name="breed_poitou_donkey" text="Baudet du Poitou"/>
+		<text name="breed_desc_poitou_donkey" text="Âne géant et rare de l'ouest de la France, au long poil hirsute, à la grosse tête et à l'ossature forte. Cher. Ne se monte pas."/>
+		<text name="fillType_jenny_poitou" text="Baudet du Poitou (ânesse)"/>
+		<text name="fillType_jack_poitou" text="Baudet du Poitou (baudet)"/>
+		<!-- Donkeys: their purchase-menu lines -->
+		<text name="hb_donkeyFeed" text="Les ânes aiment le foin, l'avoine et le sorgho."/>
+		<text name="hb_donkeySale" text="Les ânes ne se montent pas : un âne en bonne santé et propre se vend à son plein prix."/>
+		<text name="hb_jennyReproduction" text="Les ânesses en bonne santé de plus de 17 mois peuvent se reproduire, uniquement avec des baudets. Une ânesse porte son ânon 12 mois."/>
+		<text name="hb_jackReproduction" text="Les baudets ne donnent des ânons qu'avec des ânesses - un âne ne se reproduit pas avec des chevaux."/>
 	</texts>
 </l10n>

@@ -53,5 +53,19 @@
 		<text name="fillType_stallion_shire" text="Shire Horse Hengst"/>
 		<text name="fillType_horse_percheron" text="Percheron Stute"/>
 		<text name="fillType_stallion_percheron" text="Percheron Hengst"/>
+		<!-- Donkeys: breed names, breed info, fill type titles (JENNY_* = jenny, JACK_* = jack) -->
+		<text name="breed_irish_donkey" text="Irischer Esel"/>
+		<text name="breed_desc_irish_donkey" text="Der Esel der irischen Höfe - klein, robust und mit kargem Weideland zufrieden. Meist graufalb mit dunklem Schulterkreuz. Nicht reitbar."/>
+		<text name="fillType_jenny_irish" text="Irischer Esel (Stute)"/>
+		<text name="fillType_jack_irish" text="Irischer Esel (Hengst)"/>
+		<text name="breed_poitou_donkey" text="Poitou-Esel"/>
+		<text name="breed_desc_poitou_donkey" text="Seltener Riesenesel aus Westfrankreich mit langem, zotteligem Fell, großem Kopf und starken Knochen. Teuer. Nicht reitbar."/>
+		<text name="fillType_jenny_poitou" text="Poitou-Esel (Stute)"/>
+		<text name="fillType_jack_poitou" text="Poitou-Esel (Hengst)"/>
+		<!-- Donkeys: their purchase-menu lines -->
+		<text name="hb_donkeyFeed" text="Esel fressen gerne Heu, Hafer und Sorghum."/>
+		<text name="hb_donkeySale" text="Esel können nicht geritten werden: ein gesunder, sauberer Esel bringt den vollen Preis."/>
+		<text name="hb_jennyReproduction" text="Gesunde Eselstuten über 17 Monate können sich fortpflanzen, nur mit Eselhengsten. Eine Eselstute trägt ihr Fohlen 12 Monate."/>
+		<text name="hb_jackReproduction" text="Eselhengste zeugen Fohlen nur mit Eselstuten - ein Esel paart sich nicht mit Pferden."/>
 	</texts>
 </l10n>

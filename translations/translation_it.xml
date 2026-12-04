@@ -53,5 +53,19 @@
 		<text name="fillType_stallion_shire" text="Stallone Shire"/>
 		<text name="fillType_horse_percheron" text="Cavalla Percheron"/>
 		<text name="fillType_stallion_percheron" text="Stallone Percheron"/>
+		<!-- Donkeys: breed names, breed info, fill type titles (JENNY_* = jenny, JACK_* = jack) -->
+		<text name="breed_irish_donkey" text="Asino irlandese"/>
+		<text name="breed_desc_irish_donkey" text="L'asino delle fattorie irlandesi - piccolo, rustico e contento di pascoli magri. Quasi sempre grigio con una croce scura sulle spalle. Non si monta."/>
+		<text name="fillType_jenny_irish" text="Asino irlandese (asina)"/>
+		<text name="fillType_jack_irish" text="Asino irlandese (stallone)"/>
+		<text name="breed_poitou_donkey" text="Asino del Poitou"/>
+		<text name="breed_desc_poitou_donkey" text="Raro asino gigante della Francia occidentale, dal lungo pelo arruffato, testa grande e ossatura forte. Costoso. Non si monta."/>
+		<text name="fillType_jenny_poitou" text="Asino del Poitou (asina)"/>
+		<text name="fillType_jack_poitou" text="Asino del Poitou (stallone)"/>
+		<!-- Donkeys: their purchase-menu lines -->
+		<text name="hb_donkeyFeed" text="Gli asini amano il fieno, l'avena e il sorgo."/>
+		<text name="hb_donkeySale" text="Gli asini non si montano: un asino sano e pulito si vende a prezzo pieno."/>
+		<text name="hb_jennyReproduction" text="Le asine sane di oltre 17 mesi possono riprodursi, solo con stalloni asini. Un'asina porta il puledro per 12 mesi."/>
+		<text name="hb_jackReproduction" text="Gli stalloni asini generano puledri solo con asine: un asino non si accoppia con i cavalli."/>
 	</texts>
 </l10n>

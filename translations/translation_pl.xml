@@ -53,5 +53,19 @@
 		<text name="fillType_stallion_shire" text="Ogier Shire"/>
 		<text name="fillType_horse_percheron" text="Klacz Perszeron"/>
 		<text name="fillType_stallion_percheron" text="Ogier Perszeron"/>
+		<!-- Donkeys: breed names, breed info, fill type titles (JENNY_* = jenny, JACK_* = jack) -->
+		<text name="breed_irish_donkey" text="Osioł irlandzki"/>
+		<text name="breed_desc_irish_donkey" text="Osioł irlandzkich gospodarstw - mały, odporny i zadowolony z ubogiego pastwiska. Zwykle szary z ciemnym krzyżem na łopatkach. Nie można go dosiadać."/>
+		<text name="fillType_jenny_irish" text="Osioł irlandzki (klacz)"/>
+		<text name="fillType_jack_irish" text="Osioł irlandzki (ogier)"/>
+		<text name="breed_poitou_donkey" text="Osioł z Poitou"/>
+		<text name="breed_desc_poitou_donkey" text="Rzadki olbrzymi osioł z zachodniej Francji o długiej, kudłatej sierści, dużej głowie i mocnych kościach. Drogi. Nie można go dosiadać."/>
+		<text name="fillType_jenny_poitou" text="Osioł z Poitou (klacz)"/>
+		<text name="fillType_jack_poitou" text="Osioł z Poitou (ogier)"/>
+		<!-- Donkeys: their purchase-menu lines -->
+		<text name="hb_donkeyFeed" text="Osły lubią siano, owies i sorgo."/>
+		<text name="hb_donkeySale" text="Osłów nie można dosiadać: zdrowy, czysty osioł sprzedaje się za pełną cenę."/>
+		<text name="hb_jennyReproduction" text="Zdrowe oślice starsze niż 17 miesięcy mogą się rozmnażać, tylko z osłami. Oślica nosi źrebię 12 miesięcy."/>
+		<text name="hb_jackReproduction" text="Osły płodzą źrebięta tylko z oślicami - osioł nie krzyżuje się z końmi."/>
 	</texts>
 </l10n>
