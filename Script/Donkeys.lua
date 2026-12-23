@@ -4,9 +4,12 @@
 -- (Animal:getRidableFilename() is nil, so no ride prompt and the hired worker's riding task passes them over) and
 -- no riding need (ridingThreshold 0: RLRM doesn't grade their fitness). RLRM still shows a horse's fitness and
 -- daily riding and counts both in its sale price, so for a donkey:
---   * the info panel, the HUD box and the dealer's list show its cleanliness only (no fitness, no daily riding)
+--   * the info panel, the HUD box, the dealer's list and RLRM 1.5's details pane show its cleanliness only (no
+--     fitness, no daily riding)
 --   * its sale price counts its health and cleanliness only, so a healthy, clean donkey sells for its full price
---     (a horse: 0.3 + 0.5 health + 0.3 riding + 0.2 fitness - 0.2 dirt; a donkey: 0.5 + 0.5 health - 0.2 dirt)
+--     (a horse: 0.3 + 0.5 health + 0.3 riding + 0.2 fitness - 0.2 dirt; a donkey: 0.5 + 0.5 health - 0.2 dirt).
+--     RLRM 1.5 calls getHorseSellPrice for a horse's care value (AnimalHorse.addValueInputs), RLRM 1.4 for its
+--     sale price: the one hook serves both.
 -- RLRM's own horses and every other animal are left alone.
 --
 -- Hooks RLRM's AnimalHorse functions in its mod environment (FS25_RealisticLivestockRM.AnimalHorse), installed just
@@ -84,6 +87,22 @@ function HorseBreedsDonkeys.install()
     end
     AnimalHorse.addDealerInfos = addDealerInfos
 
+    -- RLRM 1.5's details pane: the horse rows are Cleanliness (condition), Daily riding and Fitness (production)
+    local addHorsePaneRows = AnimalHorse.addPaneRows
+    local addPaneRows = nil
+    if addHorsePaneRows ~= nil then
+        addPaneRows = function(animal, condition, production, ...)
+            local first = #production + 1
+            local result = addHorsePaneRows(animal, condition, production, ...)
+            if isDonkey(animal) then
+                -- the horse's Production rows are Daily riding and Fitness only: a donkey keeps none of them
+                removeRows(production, first, function() return true end)
+            end
+            return result
+        end
+        AnimalHorse.addPaneRows = addPaneRows
+    end
+
     local getHorseSellPrice = AnimalHorse.getHorseSellPrice
     local function getSellPrice(animal, sellPrice, meatFactor, weightFactor, ...)
         if not isDonkey(animal) then return getHorseSellPrice(animal, sellPrice, meatFactor, weightFactor, ...) end
@@ -98,7 +117,8 @@ function HorseBreedsDonkeys.install()
         horse.addInfos = addInfos
         horse.showHudInfo = showHudInfo
         horse.addDealerInfos = addDealerInfos
-        horse.getSellPrice = getSellPrice
+        if horse.getSellPrice ~= nil then horse.getSellPrice = getSellPrice end  -- RLRM 1.4's price hook
+        if addPaneRows ~= nil then horse.addPaneRows = addPaneRows end
     end
 
     print("[HorseBreedsRLRM] Donkeys: installed (no riding or fitness for donkeys)")

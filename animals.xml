@@ -21,6 +21,10 @@
      paddocks and stables: a jenny + jack per breed (jenny first), each on its own models by age, with no
      <rideable> (they can't be ridden; ridingThreshold 0: no riding need). <breedingGroups> puts them in a
      group of their own (HB_DONKEYS, RLRM's bridge): a donkey only breeds with donkeys.
+  6. Weights (minWeight / maxWeight), <growth>, <valueAnchor>, <valueMeat> (stallions and jacks) and
+     <transportPrice> follow RLRM 1.5's horse (blender/horse_data.BASE). RLRM 1.5 sells a horse for the higher
+     of its meat value (valueAnchor meat, RLRM's money a kg x the breed's weight; a donkey's by its price) and its care value (the
+     sellPrice curve, health, cleanliness, riding and fitness). buyPrice isn't read by RLRM 1.5.
 -->
 <animals>
 	<!-- Replace the HORSE model config with ours (base 1-8 + a breed slot per size) -->
@@ -48,7 +52,8 @@
 	<animal type="HORSE">
 
 		<!-- ===== Draught | standard x1.0 (16.2 hh) | coats: gray, bay, chestnut, seal_brown, black ===== -->
-		<subType subType="HORSE_IRISH_DRAUGHT" fillTypeName="HORSE_IRISH_DRAUGHT" gender="female" minWeight="54" targetWeight="600" maxWeight="1080" breed="IRISH_DRAUGHT">
+		<subType subType="HORSE_IRISH_DRAUGHT" fillTypeName="HORSE_IRISH_DRAUGHT" gender="female" minWeight="59" targetWeight="600" maxWeight="1080" breed="IRISH_DRAUGHT">
+			<valueAnchor meat="2098"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="store/horseIrishDraughtNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_irish_draught</description>
@@ -88,11 +93,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="4" value="0.26"/><key ageMonth="6" value="0.39"/><key ageMonth="12" value="0.61"/><key ageMonth="18" value="0.76"/><key ageMonth="24" value="0.88"/><key ageMonth="36" value="0.96"/><key ageMonth="54" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.35"/>
 			<rideable filename="models/horse/horseStandard.xml"/>
 			<buyPrice><key ageMonth="0" value="580"/><key ageMonth="36" value="5750"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="460"/><key ageMonth="36" value="5750"/><key ageMonth="60" value="6300"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="340"/><key ageMonth="12" value="690"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="460"/><key ageMonth="6" value="2010"/><key ageMonth="24" value="2700"/><key ageMonth="36" value="3390"/><key ageMonth="60" value="4600"/><key ageMonth="120" value="4600"/><key ageMonth="144" value="3850"/><key ageMonth="180" value="2700"/><key ageMonth="216" value="1550"/><key ageMonth="240" value="1000"/><key ageMonth="300" value="460"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="345"/><key ageMonth="6" value="518"/><key ageMonth="9" value="412"/><key ageMonth="13" value="332"/><key ageMonth="18" value="275"/><key ageMonth="24" value="233"/><key ageMonth="36" value="204"/><key ageMonth="60" value="276"/><key ageMonth="120" value="276"/><key ageMonth="144" value="231"/><key ageMonth="216" value="93"/><key ageMonth="240" value="60"/><key ageMonth="300" value="28"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="6"/><key ageMonth="18" value="92"/></straw>
 				<water><key ageMonth="0" value="11"/><key ageMonth="18" value="57"/></water>
@@ -102,7 +108,9 @@
 				<manure><key ageMonth="0" value="22"/><key ageMonth="18" value="218"/></manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_IRISH_DRAUGHT" fillTypeName="STALLION_IRISH_DRAUGHT" gender="male" minWeight="58" targetWeight="700" maxWeight="1215" breed="IRISH_DRAUGHT">
+		<subType subType="STALLION_IRISH_DRAUGHT" fillTypeName="STALLION_IRISH_DRAUGHT" gender="male" minWeight="66" targetWeight="700" maxWeight="1320" breed="IRISH_DRAUGHT">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="2447"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="store/horseIrishDraughtNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_irish_draught</description>
@@ -142,23 +150,25 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="6" value="0.37"/><key ageMonth="12" value="0.6"/><key ageMonth="18" value="0.75"/><key ageMonth="24" value="0.86"/><key ageMonth="36" value="0.94"/><key ageMonth="66" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.35"/>
 			<rideable filename="models/horse/horseStandard.xml"/>
 			<buyPrice><key ageMonth="0" value="750"/><key ageMonth="36" value="6900"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="580"/><key ageMonth="36" value="6200"/><key ageMonth="60" value="6900"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="350"/><key ageMonth="12" value="700"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="530"/><key ageMonth="6" value="2300"/><key ageMonth="24" value="3100"/><key ageMonth="36" value="3910"/><key ageMonth="60" value="5290"/><key ageMonth="120" value="5290"/><key ageMonth="144" value="4430"/><key ageMonth="180" value="3100"/><key ageMonth="216" value="1780"/><key ageMonth="240" value="1150"/><key ageMonth="300" value="530"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="397"/><key ageMonth="6" value="591"/><key ageMonth="9" value="471"/><key ageMonth="13" value="381"/><key ageMonth="18" value="315"/><key ageMonth="24" value="269"/><key ageMonth="36" value="235"/><key ageMonth="60" value="317"/><key ageMonth="120" value="317"/><key ageMonth="144" value="266"/><key ageMonth="216" value="107"/><key ageMonth="240" value="69"/><key ageMonth="300" value="32"/></transportPrice>
 			<input>
-				<straw><key ageMonth="0" value="6"/><key ageMonth="18" value="93"/></straw>
-				<water><key ageMonth="0" value="12"/><key ageMonth="18" value="58"/></water>
-				<food><key ageMonth="0" value="55"/><key ageMonth="18" value="440"/></food>
+				<straw><key ageMonth="0" value="6"/><key ageMonth="18" value="99"/></straw>
+				<water><key ageMonth="0" value="12"/><key ageMonth="18" value="62"/></water>
+				<food><key ageMonth="0" value="59"/><key ageMonth="18" value="468"/></food>
 			</input>
 			<output>
-				<manure><key ageMonth="0" value="22"/><key ageMonth="18" value="220"/></manure>
+				<manure><key ageMonth="0" value="23"/><key ageMonth="18" value="234"/></manure>
 			</output>
 		</subType>
 
 		<!-- ===== Sport Horse | standard x1.0 (16.2 hh) | coats: bay, seal_brown, chestnut, gray, black ===== -->
-		<subType subType="HORSE_IRISH_SPORT_HORSE" fillTypeName="HORSE_IRISH_SPORT_HORSE" gender="female" minWeight="50" targetWeight="550" maxWeight="990" breed="IRISH_SPORT_HORSE">
+		<subType subType="HORSE_IRISH_SPORT_HORSE" fillTypeName="HORSE_IRISH_SPORT_HORSE" gender="female" minWeight="54" targetWeight="550" maxWeight="990" breed="IRISH_SPORT_HORSE">
+			<valueAnchor meat="1923"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="store/horseIrishSportHorseNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_irish_sport_horse</description>
@@ -198,11 +208,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="4" value="0.26"/><key ageMonth="6" value="0.39"/><key ageMonth="12" value="0.61"/><key ageMonth="18" value="0.76"/><key ageMonth="24" value="0.88"/><key ageMonth="36" value="0.96"/><key ageMonth="54" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.45"/>
 			<rideable filename="models/horse/horseStandard.xml"/>
 			<buyPrice><key ageMonth="0" value="680"/><key ageMonth="36" value="6750"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="540"/><key ageMonth="36" value="6750"/><key ageMonth="60" value="7450"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="320"/><key ageMonth="12" value="640"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="540"/><key ageMonth="6" value="2360"/><key ageMonth="24" value="3170"/><key ageMonth="36" value="3980"/><key ageMonth="60" value="5400"/><key ageMonth="120" value="5400"/><key ageMonth="144" value="4520"/><key ageMonth="180" value="3170"/><key ageMonth="216" value="1820"/><key ageMonth="240" value="1170"/><key ageMonth="300" value="540"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="405"/><key ageMonth="6" value="608"/><key ageMonth="9" value="483"/><key ageMonth="13" value="390"/><key ageMonth="18" value="323"/><key ageMonth="24" value="274"/><key ageMonth="36" value="239"/><key ageMonth="60" value="324"/><key ageMonth="120" value="324"/><key ageMonth="144" value="271"/><key ageMonth="216" value="109"/><key ageMonth="240" value="70"/><key ageMonth="300" value="32"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="18" value="86"/></straw>
 				<water><key ageMonth="0" value="11"/><key ageMonth="18" value="54"/></water>
@@ -212,7 +223,9 @@
 				<manure><key ageMonth="0" value="21"/><key ageMonth="18" value="215"/></manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_IRISH_SPORT_HORSE" fillTypeName="STALLION_IRISH_SPORT_HORSE" gender="male" minWeight="52" targetWeight="620" maxWeight="1080" breed="IRISH_SPORT_HORSE">
+		<subType subType="STALLION_IRISH_SPORT_HORSE" fillTypeName="STALLION_IRISH_SPORT_HORSE" gender="male" minWeight="58" targetWeight="620" maxWeight="1170" breed="IRISH_SPORT_HORSE">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="2168"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="store/horseIrishSportHorseNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_irish_sport_horse</description>
@@ -252,23 +265,25 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="6" value="0.37"/><key ageMonth="12" value="0.6"/><key ageMonth="18" value="0.75"/><key ageMonth="24" value="0.86"/><key ageMonth="36" value="0.94"/><key ageMonth="66" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.45"/>
 			<rideable filename="models/horse/horseStandard.xml"/>
 			<buyPrice><key ageMonth="0" value="880"/><key ageMonth="36" value="8100"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="680"/><key ageMonth="36" value="7300"/><key ageMonth="60" value="8100"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="320"/><key ageMonth="12" value="630"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="620"/><key ageMonth="6" value="2700"/><key ageMonth="24" value="3650"/><key ageMonth="36" value="4590"/><key ageMonth="60" value="6210"/><key ageMonth="120" value="6210"/><key ageMonth="144" value="5200"/><key ageMonth="180" value="3650"/><key ageMonth="216" value="2090"/><key ageMonth="240" value="1350"/><key ageMonth="300" value="620"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="466"/><key ageMonth="6" value="694"/><key ageMonth="9" value="554"/><key ageMonth="13" value="447"/><key ageMonth="18" value="370"/><key ageMonth="24" value="316"/><key ageMonth="36" value="275"/><key ageMonth="60" value="373"/><key ageMonth="120" value="373"/><key ageMonth="144" value="312"/><key ageMonth="216" value="126"/><key ageMonth="240" value="81"/><key ageMonth="300" value="38"/></transportPrice>
 			<input>
-				<straw><key ageMonth="0" value="5"/><key ageMonth="18" value="85"/></straw>
-				<water><key ageMonth="0" value="11"/><key ageMonth="18" value="53"/></water>
-				<food><key ageMonth="0" value="53"/><key ageMonth="18" value="423"/></food>
+				<straw><key ageMonth="0" value="6"/><key ageMonth="18" value="90"/></straw>
+				<water><key ageMonth="0" value="11"/><key ageMonth="18" value="56"/></water>
+				<food><key ageMonth="0" value="56"/><key ageMonth="18" value="450"/></food>
 			</input>
 			<output>
-				<manure><key ageMonth="0" value="21"/><key ageMonth="18" value="212"/></manure>
+				<manure><key ageMonth="0" value="22"/><key ageMonth="18" value="225"/></manure>
 			</output>
 		</subType>
 
 		<!-- ===== Connemara Pony | pony x0.86 (14.1 hh) | coats: gray, dun, bay, seal_brown, black, palomino ===== -->
-		<subType subType="HORSE_CONNEMARA" fillTypeName="HORSE_CONNEMARA" gender="female" minWeight="32" targetWeight="360" maxWeight="650" breed="CONNEMARA">
+		<subType subType="HORSE_CONNEMARA" fillTypeName="HORSE_CONNEMARA" gender="female" minWeight="35" targetWeight="360" maxWeight="650" breed="CONNEMARA">
+			<valueAnchor meat="1259"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="14" image="store/horseConnemaraNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_connemara</description>
@@ -308,11 +323,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="4" value="0.26"/><key ageMonth="6" value="0.39"/><key ageMonth="12" value="0.61"/><key ageMonth="18" value="0.76"/><key ageMonth="24" value="0.88"/><key ageMonth="36" value="0.96"/><key ageMonth="54" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.35"/>
 			<rideable filename="models/horse/horsePony.xml"/>
 			<buyPrice><key ageMonth="0" value="420"/><key ageMonth="36" value="4250"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="340"/><key ageMonth="36" value="4250"/><key ageMonth="60" value="4700"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="230"/><key ageMonth="12" value="470"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="340"/><key ageMonth="6" value="1490"/><key ageMonth="24" value="2000"/><key ageMonth="36" value="2510"/><key ageMonth="60" value="3400"/><key ageMonth="120" value="3400"/><key ageMonth="144" value="2850"/><key ageMonth="180" value="2000"/><key ageMonth="216" value="1150"/><key ageMonth="240" value="740"/><key ageMonth="300" value="340"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="255"/><key ageMonth="6" value="382"/><key ageMonth="9" value="304"/><key ageMonth="13" value="246"/><key ageMonth="18" value="203"/><key ageMonth="24" value="173"/><key ageMonth="36" value="150"/><key ageMonth="60" value="204"/><key ageMonth="120" value="204"/><key ageMonth="144" value="171"/><key ageMonth="216" value="69"/><key ageMonth="240" value="44"/><key ageMonth="300" value="20"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="4"/><key ageMonth="18" value="63"/></straw>
 				<water><key ageMonth="0" value="8"/><key ageMonth="18" value="39"/></water>
@@ -322,7 +338,9 @@
 				<manure><key ageMonth="0" value="14"/><key ageMonth="18" value="141"/></manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_CONNEMARA" fillTypeName="STALLION_CONNEMARA" gender="male" minWeight="33" targetWeight="400" maxWeight="695" breed="CONNEMARA">
+		<subType subType="STALLION_CONNEMARA" fillTypeName="STALLION_CONNEMARA" gender="male" minWeight="38" targetWeight="400" maxWeight="755" breed="CONNEMARA">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="1398"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="14" image="store/horseConnemaraNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_connemara</description>
@@ -362,23 +380,25 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="6" value="0.37"/><key ageMonth="12" value="0.6"/><key ageMonth="18" value="0.75"/><key ageMonth="24" value="0.86"/><key ageMonth="36" value="0.94"/><key ageMonth="66" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.35"/>
 			<rideable filename="models/horse/horsePony.xml"/>
 			<buyPrice><key ageMonth="0" value="550"/><key ageMonth="36" value="5100"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="420"/><key ageMonth="36" value="4600"/><key ageMonth="60" value="5100"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="230"/><key ageMonth="12" value="460"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="390"/><key ageMonth="6" value="1700"/><key ageMonth="24" value="2300"/><key ageMonth="36" value="2890"/><key ageMonth="60" value="3910"/><key ageMonth="120" value="3910"/><key ageMonth="144" value="3270"/><key ageMonth="180" value="2300"/><key ageMonth="216" value="1320"/><key ageMonth="240" value="850"/><key ageMonth="300" value="390"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="293"/><key ageMonth="6" value="437"/><key ageMonth="9" value="348"/><key ageMonth="13" value="281"/><key ageMonth="18" value="233"/><key ageMonth="24" value="199"/><key ageMonth="36" value="173"/><key ageMonth="60" value="235"/><key ageMonth="120" value="235"/><key ageMonth="144" value="196"/><key ageMonth="216" value="79"/><key ageMonth="240" value="51"/><key ageMonth="300" value="24"/></transportPrice>
 			<input>
-				<straw><key ageMonth="0" value="4"/><key ageMonth="18" value="61"/></straw>
-				<water><key ageMonth="0" value="8"/><key ageMonth="18" value="38"/></water>
-				<food><key ageMonth="0" value="34"/><key ageMonth="18" value="274"/></food>
+				<straw><key ageMonth="0" value="4"/><key ageMonth="18" value="65"/></straw>
+				<water><key ageMonth="0" value="8"/><key ageMonth="18" value="40"/></water>
+				<food><key ageMonth="0" value="36"/><key ageMonth="18" value="292"/></food>
 			</input>
 			<output>
-				<manure><key ageMonth="0" value="14"/><key ageMonth="18" value="137"/></manure>
+				<manure><key ageMonth="0" value="15"/><key ageMonth="18" value="146"/></manure>
 			</output>
 		</subType>
 
 		<!-- ===== Cob | small x0.92 (15.1 hh) | coats: pinto ===== -->
-		<subType subType="HORSE_IRISH_COB" fillTypeName="HORSE_IRISH_COB" gender="female" minWeight="50" targetWeight="550" maxWeight="990" breed="IRISH_COB">
+		<subType subType="HORSE_IRISH_COB" fillTypeName="HORSE_IRISH_COB" gender="female" minWeight="54" targetWeight="550" maxWeight="990" breed="IRISH_COB">
+			<valueAnchor meat="1923"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="15" image="store/horseIrishCobNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_irish_cob</description>
@@ -418,11 +438,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="4" value="0.26"/><key ageMonth="6" value="0.39"/><key ageMonth="12" value="0.61"/><key ageMonth="18" value="0.76"/><key ageMonth="24" value="0.88"/><key ageMonth="36" value="0.96"/><key ageMonth="54" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.3"/>
 			<rideable filename="models/horse/horseSmall.xml"/>
 			<buyPrice><key ageMonth="0" value="400"/><key ageMonth="36" value="4000"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="320"/><key ageMonth="36" value="4000"/><key ageMonth="60" value="4400"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="320"/><key ageMonth="12" value="640"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="320"/><key ageMonth="6" value="1400"/><key ageMonth="24" value="1880"/><key ageMonth="36" value="2360"/><key ageMonth="60" value="3200"/><key ageMonth="120" value="3200"/><key ageMonth="144" value="2680"/><key ageMonth="180" value="1880"/><key ageMonth="216" value="1080"/><key ageMonth="240" value="700"/><key ageMonth="300" value="320"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="240"/><key ageMonth="6" value="360"/><key ageMonth="9" value="286"/><key ageMonth="13" value="231"/><key ageMonth="18" value="191"/><key ageMonth="24" value="162"/><key ageMonth="36" value="142"/><key ageMonth="60" value="192"/><key ageMonth="120" value="192"/><key ageMonth="144" value="161"/><key ageMonth="216" value="65"/><key ageMonth="240" value="42"/><key ageMonth="300" value="19"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="18" value="86"/></straw>
 				<water><key ageMonth="0" value="11"/><key ageMonth="18" value="54"/></water>
@@ -432,7 +453,9 @@
 				<manure><key ageMonth="0" value="18"/><key ageMonth="18" value="183"/></manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_IRISH_COB" fillTypeName="STALLION_IRISH_COB" gender="male" minWeight="52" targetWeight="625" maxWeight="1085" breed="IRISH_COB">
+		<subType subType="STALLION_IRISH_COB" fillTypeName="STALLION_IRISH_COB" gender="male" minWeight="59" targetWeight="625" maxWeight="1180" breed="IRISH_COB">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="2185"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="15" image="store/horseIrishCobNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_irish_cob</description>
@@ -472,23 +495,25 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="6" value="0.37"/><key ageMonth="12" value="0.6"/><key ageMonth="18" value="0.75"/><key ageMonth="24" value="0.86"/><key ageMonth="36" value="0.94"/><key ageMonth="66" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.3"/>
 			<rideable filename="models/horse/horseSmall.xml"/>
 			<buyPrice><key ageMonth="0" value="520"/><key ageMonth="36" value="4800"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="400"/><key ageMonth="36" value="4300"/><key ageMonth="60" value="4800"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="320"/><key ageMonth="12" value="640"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="370"/><key ageMonth="6" value="1600"/><key ageMonth="24" value="2160"/><key ageMonth="36" value="2720"/><key ageMonth="60" value="3680"/><key ageMonth="120" value="3680"/><key ageMonth="144" value="3080"/><key ageMonth="180" value="2160"/><key ageMonth="216" value="1240"/><key ageMonth="240" value="800"/><key ageMonth="300" value="370"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="276"/><key ageMonth="6" value="411"/><key ageMonth="9" value="328"/><key ageMonth="13" value="265"/><key ageMonth="18" value="219"/><key ageMonth="24" value="187"/><key ageMonth="36" value="163"/><key ageMonth="60" value="221"/><key ageMonth="120" value="221"/><key ageMonth="144" value="185"/><key ageMonth="216" value="74"/><key ageMonth="240" value="48"/><key ageMonth="300" value="22"/></transportPrice>
 			<input>
-				<straw><key ageMonth="0" value="5"/><key ageMonth="18" value="85"/></straw>
-				<water><key ageMonth="0" value="11"/><key ageMonth="18" value="53"/></water>
-				<food><key ageMonth="0" value="45"/><key ageMonth="18" value="362"/></food>
+				<straw><key ageMonth="0" value="6"/><key ageMonth="18" value="91"/></straw>
+				<water><key ageMonth="0" value="11"/><key ageMonth="18" value="57"/></water>
+				<food><key ageMonth="0" value="48"/><key ageMonth="18" value="385"/></food>
 			</input>
 			<output>
-				<manure><key ageMonth="0" value="18"/><key ageMonth="18" value="181"/></manure>
+				<manure><key ageMonth="0" value="19"/><key ageMonth="18" value="192"/></manure>
 			</output>
 		</subType>
 
 		<!-- ===== Thoroughbred | standard x1.0 (16.2 hh) | coats: bay, seal_brown, chestnut, black, gray ===== -->
-		<subType subType="HORSE_THOROUGHBRED" fillTypeName="HORSE_THOROUGHBRED" gender="female" minWeight="43" targetWeight="480" maxWeight="865" breed="THOROUGHBRED">
+		<subType subType="HORSE_THOROUGHBRED" fillTypeName="HORSE_THOROUGHBRED" gender="female" minWeight="47" targetWeight="480" maxWeight="865" breed="THOROUGHBRED">
+			<valueAnchor meat="1678"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="store/horseThoroughbredNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_thoroughbred</description>
@@ -528,11 +553,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="4" value="0.26"/><key ageMonth="6" value="0.39"/><key ageMonth="12" value="0.61"/><key ageMonth="18" value="0.76"/><key ageMonth="24" value="0.88"/><key ageMonth="36" value="0.96"/><key ageMonth="54" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.55"/>
 			<rideable filename="models/horse/horseStandard.xml"/>
 			<buyPrice><key ageMonth="0" value="800"/><key ageMonth="36" value="8000"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="640"/><key ageMonth="36" value="8000"/><key ageMonth="60" value="8800"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="290"/><key ageMonth="12" value="580"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="640"/><key ageMonth="6" value="2800"/><key ageMonth="24" value="3760"/><key ageMonth="36" value="4720"/><key ageMonth="60" value="6400"/><key ageMonth="120" value="6400"/><key ageMonth="144" value="5360"/><key ageMonth="180" value="3760"/><key ageMonth="216" value="2160"/><key ageMonth="240" value="1390"/><key ageMonth="300" value="640"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="480"/><key ageMonth="6" value="720"/><key ageMonth="9" value="573"/><key ageMonth="13" value="462"/><key ageMonth="18" value="382"/><key ageMonth="24" value="325"/><key ageMonth="36" value="283"/><key ageMonth="60" value="384"/><key ageMonth="120" value="384"/><key ageMonth="144" value="322"/><key ageMonth="216" value="130"/><key ageMonth="240" value="83"/><key ageMonth="300" value="38"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="18" value="78"/></straw>
 				<water><key ageMonth="0" value="10"/><key ageMonth="18" value="48"/></water>
@@ -542,7 +568,9 @@
 				<manure><key ageMonth="0" value="22"/><key ageMonth="18" value="223"/></manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_THOROUGHBRED" fillTypeName="STALLION_THOROUGHBRED" gender="male" minWeight="43" targetWeight="520" maxWeight="905" breed="THOROUGHBRED">
+		<subType subType="STALLION_THOROUGHBRED" fillTypeName="STALLION_THOROUGHBRED" gender="male" minWeight="49" targetWeight="520" maxWeight="980" breed="THOROUGHBRED">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="1818"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="store/horseThoroughbredNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_thoroughbred</description>
@@ -582,23 +610,25 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="6" value="0.37"/><key ageMonth="12" value="0.6"/><key ageMonth="18" value="0.75"/><key ageMonth="24" value="0.86"/><key ageMonth="36" value="0.94"/><key ageMonth="66" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.55"/>
 			<rideable filename="models/horse/horseStandard.xml"/>
 			<buyPrice><key ageMonth="0" value="1040"/><key ageMonth="36" value="9600"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="800"/><key ageMonth="36" value="8650"/><key ageMonth="60" value="9600"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="280"/><key ageMonth="12" value="560"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="740"/><key ageMonth="6" value="3200"/><key ageMonth="24" value="4320"/><key ageMonth="36" value="5440"/><key ageMonth="60" value="7360"/><key ageMonth="120" value="7360"/><key ageMonth="144" value="6160"/><key ageMonth="180" value="4320"/><key ageMonth="216" value="2480"/><key ageMonth="240" value="1600"/><key ageMonth="300" value="740"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="552"/><key ageMonth="6" value="822"/><key ageMonth="9" value="656"/><key ageMonth="13" value="530"/><key ageMonth="18" value="438"/><key ageMonth="24" value="374"/><key ageMonth="36" value="326"/><key ageMonth="60" value="442"/><key ageMonth="120" value="442"/><key ageMonth="144" value="370"/><key ageMonth="216" value="149"/><key ageMonth="240" value="96"/><key ageMonth="300" value="45"/></transportPrice>
 			<input>
-				<straw><key ageMonth="0" value="5"/><key ageMonth="18" value="74"/></straw>
-				<water><key ageMonth="0" value="9"/><key ageMonth="18" value="46"/></water>
-				<food><key ageMonth="0" value="53"/><key ageMonth="18" value="427"/></food>
+				<straw><key ageMonth="0" value="5"/><key ageMonth="18" value="79"/></straw>
+				<water><key ageMonth="0" value="10"/><key ageMonth="18" value="49"/></water>
+				<food><key ageMonth="0" value="57"/><key ageMonth="18" value="453"/></food>
 			</input>
 			<output>
-				<manure><key ageMonth="0" value="21"/><key ageMonth="18" value="213"/></manure>
+				<manure><key ageMonth="0" value="23"/><key ageMonth="18" value="227"/></manure>
 			</output>
 		</subType>
 
 		<!-- ===== Arabian | small x0.92 (15.1 hh) | coats: gray, bay, chestnut, black ===== -->
-		<subType subType="HORSE_ARABIAN" fillTypeName="HORSE_ARABIAN" gender="female" minWeight="38" targetWeight="420" maxWeight="755" breed="ARABIAN">
+		<subType subType="HORSE_ARABIAN" fillTypeName="HORSE_ARABIAN" gender="female" minWeight="41" targetWeight="420" maxWeight="755" breed="ARABIAN">
+			<valueAnchor meat="1468"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="15" image="store/horseArabianNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_arabian</description>
@@ -638,11 +668,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="4" value="0.26"/><key ageMonth="6" value="0.39"/><key ageMonth="12" value="0.61"/><key ageMonth="18" value="0.76"/><key ageMonth="24" value="0.88"/><key ageMonth="36" value="0.96"/><key ageMonth="54" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.5"/>
 			<rideable filename="models/horse/horseSmall.xml"/>
 			<buyPrice><key ageMonth="0" value="700"/><key ageMonth="36" value="7000"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="560"/><key ageMonth="36" value="7000"/><key ageMonth="60" value="7700"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="260"/><key ageMonth="12" value="530"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="560"/><key ageMonth="6" value="2450"/><key ageMonth="24" value="3290"/><key ageMonth="36" value="4130"/><key ageMonth="60" value="5600"/><key ageMonth="120" value="5600"/><key ageMonth="144" value="4690"/><key ageMonth="180" value="3290"/><key ageMonth="216" value="1890"/><key ageMonth="240" value="1220"/><key ageMonth="300" value="560"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="420"/><key ageMonth="6" value="630"/><key ageMonth="9" value="501"/><key ageMonth="13" value="405"/><key ageMonth="18" value="335"/><key ageMonth="24" value="284"/><key ageMonth="36" value="248"/><key ageMonth="60" value="336"/><key ageMonth="120" value="336"/><key ageMonth="144" value="281"/><key ageMonth="216" value="113"/><key ageMonth="240" value="73"/><key ageMonth="300" value="34"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="4"/><key ageMonth="18" value="70"/></straw>
 				<water><key ageMonth="0" value="9"/><key ageMonth="18" value="44"/></water>
@@ -652,7 +683,9 @@
 				<manure><key ageMonth="0" value="16"/><key ageMonth="18" value="158"/></manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_ARABIAN" fillTypeName="STALLION_ARABIAN" gender="male" minWeight="38" targetWeight="450" maxWeight="785" breed="ARABIAN">
+		<subType subType="STALLION_ARABIAN" fillTypeName="STALLION_ARABIAN" gender="male" minWeight="42" targetWeight="450" maxWeight="850" breed="ARABIAN">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="1573"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="15" image="store/horseArabianNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_arabian</description>
@@ -692,23 +725,25 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="6" value="0.37"/><key ageMonth="12" value="0.6"/><key ageMonth="18" value="0.75"/><key ageMonth="24" value="0.86"/><key ageMonth="36" value="0.94"/><key ageMonth="66" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.5"/>
 			<rideable filename="models/horse/horseSmall.xml"/>
 			<buyPrice><key ageMonth="0" value="910"/><key ageMonth="36" value="8400"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="700"/><key ageMonth="36" value="7550"/><key ageMonth="60" value="8400"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="250"/><key ageMonth="12" value="500"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="640"/><key ageMonth="6" value="2800"/><key ageMonth="24" value="3780"/><key ageMonth="36" value="4760"/><key ageMonth="60" value="6440"/><key ageMonth="120" value="6440"/><key ageMonth="144" value="5390"/><key ageMonth="180" value="3780"/><key ageMonth="216" value="2170"/><key ageMonth="240" value="1400"/><key ageMonth="300" value="640"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="483"/><key ageMonth="6" value="720"/><key ageMonth="9" value="574"/><key ageMonth="13" value="463"/><key ageMonth="18" value="384"/><key ageMonth="24" value="328"/><key ageMonth="36" value="286"/><key ageMonth="60" value="386"/><key ageMonth="120" value="386"/><key ageMonth="144" value="323"/><key ageMonth="216" value="130"/><key ageMonth="240" value="84"/><key ageMonth="300" value="39"/></transportPrice>
 			<input>
-				<straw><key ageMonth="0" value="4"/><key ageMonth="18" value="67"/></straw>
-				<water><key ageMonth="0" value="8"/><key ageMonth="18" value="42"/></water>
-				<food><key ageMonth="0" value="37"/><key ageMonth="18" value="300"/></food>
+				<straw><key ageMonth="0" value="4"/><key ageMonth="18" value="71"/></straw>
+				<water><key ageMonth="0" value="9"/><key ageMonth="18" value="44"/></water>
+				<food><key ageMonth="0" value="40"/><key ageMonth="18" value="318"/></food>
 			</input>
 			<output>
-				<manure><key ageMonth="0" value="15"/><key ageMonth="18" value="150"/></manure>
+				<manure><key ageMonth="0" value="16"/><key ageMonth="18" value="159"/></manure>
 			</output>
 		</subType>
 
 		<!-- ===== Quarter Horse | small x0.92 (15.1 hh) | coats: chestnut, bay, seal_brown, palomino, dun, black, gray ===== -->
-		<subType subType="HORSE_QUARTER_HORSE" fillTypeName="HORSE_QUARTER_HORSE" gender="female" minWeight="45" targetWeight="500" maxWeight="900" breed="QUARTER_HORSE">
+		<subType subType="HORSE_QUARTER_HORSE" fillTypeName="HORSE_QUARTER_HORSE" gender="female" minWeight="49" targetWeight="500" maxWeight="900" breed="QUARTER_HORSE">
+			<valueAnchor meat="1748"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="15" image="store/horseQuarterHorseNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_quarter_horse</description>
@@ -748,11 +783,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="4" value="0.26"/><key ageMonth="6" value="0.39"/><key ageMonth="12" value="0.61"/><key ageMonth="18" value="0.76"/><key ageMonth="24" value="0.88"/><key ageMonth="36" value="0.96"/><key ageMonth="54" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.4"/>
 			<rideable filename="models/horse/horseSmall.xml"/>
 			<buyPrice><key ageMonth="0" value="600"/><key ageMonth="36" value="6000"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="480"/><key ageMonth="36" value="6000"/><key ageMonth="60" value="6600"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="300"/><key ageMonth="12" value="600"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="480"/><key ageMonth="6" value="2100"/><key ageMonth="24" value="2820"/><key ageMonth="36" value="3540"/><key ageMonth="60" value="4800"/><key ageMonth="120" value="4800"/><key ageMonth="144" value="4020"/><key ageMonth="180" value="2820"/><key ageMonth="216" value="1620"/><key ageMonth="240" value="1040"/><key ageMonth="300" value="480"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="360"/><key ageMonth="6" value="540"/><key ageMonth="9" value="430"/><key ageMonth="13" value="347"/><key ageMonth="18" value="287"/><key ageMonth="24" value="244"/><key ageMonth="36" value="212"/><key ageMonth="60" value="288"/><key ageMonth="120" value="288"/><key ageMonth="144" value="241"/><key ageMonth="216" value="97"/><key ageMonth="240" value="62"/><key ageMonth="300" value="29"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="5"/><key ageMonth="18" value="80"/></straw>
 				<water><key ageMonth="0" value="10"/><key ageMonth="18" value="50"/></water>
@@ -762,7 +798,9 @@
 				<manure><key ageMonth="0" value="19"/><key ageMonth="18" value="190"/></manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_QUARTER_HORSE" fillTypeName="STALLION_QUARTER_HORSE" gender="male" minWeight="47" targetWeight="560" maxWeight="975" breed="QUARTER_HORSE">
+		<subType subType="STALLION_QUARTER_HORSE" fillTypeName="STALLION_QUARTER_HORSE" gender="male" minWeight="53" targetWeight="560" maxWeight="1055" breed="QUARTER_HORSE">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="1958"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="15" image="store/horseQuarterHorseNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_quarter_horse</description>
@@ -802,23 +840,25 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="6" value="0.37"/><key ageMonth="12" value="0.6"/><key ageMonth="18" value="0.75"/><key ageMonth="24" value="0.86"/><key ageMonth="36" value="0.94"/><key ageMonth="66" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.4"/>
 			<rideable filename="models/horse/horseSmall.xml"/>
 			<buyPrice><key ageMonth="0" value="780"/><key ageMonth="36" value="7200"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="600"/><key ageMonth="36" value="6500"/><key ageMonth="60" value="7200"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="290"/><key ageMonth="12" value="590"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="550"/><key ageMonth="6" value="2400"/><key ageMonth="24" value="3240"/><key ageMonth="36" value="4080"/><key ageMonth="60" value="5520"/><key ageMonth="120" value="5520"/><key ageMonth="144" value="4620"/><key ageMonth="180" value="3240"/><key ageMonth="216" value="1860"/><key ageMonth="240" value="1200"/><key ageMonth="300" value="550"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="414"/><key ageMonth="6" value="617"/><key ageMonth="9" value="492"/><key ageMonth="13" value="397"/><key ageMonth="18" value="329"/><key ageMonth="24" value="281"/><key ageMonth="36" value="245"/><key ageMonth="60" value="331"/><key ageMonth="120" value="331"/><key ageMonth="144" value="277"/><key ageMonth="216" value="112"/><key ageMonth="240" value="72"/><key ageMonth="300" value="34"/></transportPrice>
 			<input>
-				<straw><key ageMonth="0" value="5"/><key ageMonth="18" value="78"/></straw>
-				<water><key ageMonth="0" value="10"/><key ageMonth="18" value="49"/></water>
-				<food><key ageMonth="0" value="47"/><key ageMonth="18" value="373"/></food>
+				<straw><key ageMonth="0" value="5"/><key ageMonth="18" value="83"/></straw>
+				<water><key ageMonth="0" value="10"/><key ageMonth="18" value="52"/></water>
+				<food><key ageMonth="0" value="50"/><key ageMonth="18" value="396"/></food>
 			</input>
 			<output>
-				<manure><key ageMonth="0" value="19"/><key ageMonth="18" value="186"/></manure>
+				<manure><key ageMonth="0" value="20"/><key ageMonth="18" value="198"/></manure>
 			</output>
 		</subType>
 
 		<!-- ===== Friesian | standard x1.0 (16.2 hh) | coats: black ===== -->
-		<subType subType="HORSE_FRIESIAN" fillTypeName="HORSE_FRIESIAN" gender="female" minWeight="54" targetWeight="600" maxWeight="1080" breed="FRIESIAN">
+		<subType subType="HORSE_FRIESIAN" fillTypeName="HORSE_FRIESIAN" gender="female" minWeight="59" targetWeight="600" maxWeight="1080" breed="FRIESIAN">
+			<valueAnchor meat="2098"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="store/horseFriesianNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_friesian</description>
@@ -858,11 +898,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="4" value="0.26"/><key ageMonth="6" value="0.39"/><key ageMonth="12" value="0.61"/><key ageMonth="18" value="0.76"/><key ageMonth="24" value="0.88"/><key ageMonth="36" value="0.96"/><key ageMonth="54" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.4"/>
 			<rideable filename="models/horse/horseStandard.xml"/>
 			<buyPrice><key ageMonth="0" value="800"/><key ageMonth="36" value="8000"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="640"/><key ageMonth="36" value="8000"/><key ageMonth="60" value="8800"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="340"/><key ageMonth="12" value="690"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="640"/><key ageMonth="6" value="2800"/><key ageMonth="24" value="3760"/><key ageMonth="36" value="4720"/><key ageMonth="60" value="6400"/><key ageMonth="120" value="6400"/><key ageMonth="144" value="5360"/><key ageMonth="180" value="3760"/><key ageMonth="216" value="2160"/><key ageMonth="240" value="1390"/><key ageMonth="300" value="640"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="480"/><key ageMonth="6" value="720"/><key ageMonth="9" value="573"/><key ageMonth="13" value="462"/><key ageMonth="18" value="382"/><key ageMonth="24" value="325"/><key ageMonth="36" value="283"/><key ageMonth="60" value="384"/><key ageMonth="120" value="384"/><key ageMonth="144" value="322"/><key ageMonth="216" value="130"/><key ageMonth="240" value="83"/><key ageMonth="300" value="38"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="6"/><key ageMonth="18" value="92"/></straw>
 				<water><key ageMonth="0" value="11"/><key ageMonth="18" value="57"/></water>
@@ -872,7 +913,9 @@
 				<manure><key ageMonth="0" value="23"/><key ageMonth="18" value="229"/></manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_FRIESIAN" fillTypeName="STALLION_FRIESIAN" gender="male" minWeight="57" targetWeight="680" maxWeight="1185" breed="FRIESIAN">
+		<subType subType="STALLION_FRIESIAN" fillTypeName="STALLION_FRIESIAN" gender="male" minWeight="64" targetWeight="680" maxWeight="1285" breed="FRIESIAN">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="2377"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="13" image="store/horseFriesianNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_friesian</description>
@@ -912,23 +955,25 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="6" value="0.37"/><key ageMonth="12" value="0.6"/><key ageMonth="18" value="0.75"/><key ageMonth="24" value="0.86"/><key ageMonth="36" value="0.94"/><key ageMonth="66" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.4"/>
 			<rideable filename="models/horse/horseStandard.xml"/>
 			<buyPrice><key ageMonth="0" value="1040"/><key ageMonth="36" value="9600"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="800"/><key ageMonth="36" value="8650"/><key ageMonth="60" value="9600"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="340"/><key ageMonth="12" value="680"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="740"/><key ageMonth="6" value="3200"/><key ageMonth="24" value="4320"/><key ageMonth="36" value="5440"/><key ageMonth="60" value="7360"/><key ageMonth="120" value="7360"/><key ageMonth="144" value="6160"/><key ageMonth="180" value="4320"/><key ageMonth="216" value="2480"/><key ageMonth="240" value="1600"/><key ageMonth="300" value="740"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="552"/><key ageMonth="6" value="822"/><key ageMonth="9" value="656"/><key ageMonth="13" value="530"/><key ageMonth="18" value="438"/><key ageMonth="24" value="374"/><key ageMonth="36" value="326"/><key ageMonth="60" value="442"/><key ageMonth="120" value="442"/><key ageMonth="144" value="370"/><key ageMonth="216" value="149"/><key ageMonth="240" value="96"/><key ageMonth="300" value="45"/></transportPrice>
 			<input>
-				<straw><key ageMonth="0" value="6"/><key ageMonth="18" value="91"/></straw>
-				<water><key ageMonth="0" value="11"/><key ageMonth="18" value="57"/></water>
-				<food><key ageMonth="0" value="57"/><key ageMonth="18" value="454"/></food>
+				<straw><key ageMonth="0" value="6"/><key ageMonth="18" value="96"/></straw>
+				<water><key ageMonth="0" value="12"/><key ageMonth="18" value="60"/></water>
+				<food><key ageMonth="0" value="60"/><key ageMonth="18" value="482"/></food>
 			</input>
 			<output>
-				<manure><key ageMonth="0" value="23"/><key ageMonth="18" value="227"/></manure>
+				<manure><key ageMonth="0" value="24"/><key ageMonth="18" value="241"/></manure>
 			</output>
 		</subType>
 
 		<!-- ===== Haflinger | pony x0.86 (14.1 hh) | coats: palomino, chestnut ===== -->
-		<subType subType="HORSE_HAFLINGER" fillTypeName="HORSE_HAFLINGER" gender="female" minWeight="38" targetWeight="420" maxWeight="755" breed="HAFLINGER">
+		<subType subType="HORSE_HAFLINGER" fillTypeName="HORSE_HAFLINGER" gender="female" minWeight="41" targetWeight="420" maxWeight="755" breed="HAFLINGER">
+			<valueAnchor meat="1468"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="14" image="store/horseHaflingerNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_haflinger</description>
@@ -968,11 +1013,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="4" value="0.26"/><key ageMonth="6" value="0.39"/><key ageMonth="12" value="0.61"/><key ageMonth="18" value="0.76"/><key ageMonth="24" value="0.88"/><key ageMonth="36" value="0.96"/><key ageMonth="54" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.3"/>
 			<rideable filename="models/horse/horsePony.xml"/>
 			<buyPrice><key ageMonth="0" value="450"/><key ageMonth="36" value="4500"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="360"/><key ageMonth="36" value="4500"/><key ageMonth="60" value="4950"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="260"/><key ageMonth="12" value="530"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="360"/><key ageMonth="6" value="1580"/><key ageMonth="24" value="2120"/><key ageMonth="36" value="2660"/><key ageMonth="60" value="3600"/><key ageMonth="120" value="3600"/><key ageMonth="144" value="3020"/><key ageMonth="180" value="2120"/><key ageMonth="216" value="1220"/><key ageMonth="240" value="780"/><key ageMonth="300" value="360"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="270"/><key ageMonth="6" value="405"/><key ageMonth="9" value="322"/><key ageMonth="13" value="260"/><key ageMonth="18" value="215"/><key ageMonth="24" value="183"/><key ageMonth="36" value="159"/><key ageMonth="60" value="216"/><key ageMonth="120" value="216"/><key ageMonth="144" value="181"/><key ageMonth="216" value="73"/><key ageMonth="240" value="47"/><key ageMonth="300" value="22"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="4"/><key ageMonth="18" value="70"/></straw>
 				<water><key ageMonth="0" value="9"/><key ageMonth="18" value="44"/></water>
@@ -982,7 +1028,9 @@
 				<manure><key ageMonth="0" value="15"/><key ageMonth="18" value="149"/></manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_HAFLINGER" fillTypeName="STALLION_HAFLINGER" gender="male" minWeight="39" targetWeight="470" maxWeight="815" breed="HAFLINGER">
+		<subType subType="STALLION_HAFLINGER" fillTypeName="STALLION_HAFLINGER" gender="male" minWeight="44" targetWeight="470" maxWeight="885" breed="HAFLINGER">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="1643"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="14" image="store/horseHaflingerNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_haflinger</description>
@@ -1022,23 +1070,25 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="6" value="0.37"/><key ageMonth="12" value="0.6"/><key ageMonth="18" value="0.75"/><key ageMonth="24" value="0.86"/><key ageMonth="36" value="0.94"/><key ageMonth="66" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.3"/>
 			<rideable filename="models/horse/horsePony.xml"/>
 			<buyPrice><key ageMonth="0" value="580"/><key ageMonth="36" value="5400"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="450"/><key ageMonth="36" value="4850"/><key ageMonth="60" value="5400"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="260"/><key ageMonth="12" value="520"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="410"/><key ageMonth="6" value="1800"/><key ageMonth="24" value="2430"/><key ageMonth="36" value="3060"/><key ageMonth="60" value="4140"/><key ageMonth="120" value="4140"/><key ageMonth="144" value="3460"/><key ageMonth="180" value="2430"/><key ageMonth="216" value="1400"/><key ageMonth="240" value="900"/><key ageMonth="300" value="410"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="310"/><key ageMonth="6" value="463"/><key ageMonth="9" value="369"/><key ageMonth="13" value="298"/><key ageMonth="18" value="247"/><key ageMonth="24" value="211"/><key ageMonth="36" value="184"/><key ageMonth="60" value="248"/><key ageMonth="120" value="248"/><key ageMonth="144" value="208"/><key ageMonth="216" value="84"/><key ageMonth="240" value="54"/><key ageMonth="300" value="25"/></transportPrice>
 			<input>
-				<straw><key ageMonth="0" value="4"/><key ageMonth="18" value="69"/></straw>
-				<water><key ageMonth="0" value="9"/><key ageMonth="18" value="43"/></water>
-				<food><key ageMonth="0" value="37"/><key ageMonth="18" value="292"/></food>
+				<straw><key ageMonth="0" value="5"/><key ageMonth="18" value="73"/></straw>
+				<water><key ageMonth="0" value="9"/><key ageMonth="18" value="46"/></water>
+				<food><key ageMonth="0" value="39"/><key ageMonth="18" value="311"/></food>
 			</input>
 			<output>
-				<manure><key ageMonth="0" value="15"/><key ageMonth="18" value="146"/></manure>
+				<manure><key ageMonth="0" value="16"/><key ageMonth="18" value="155"/></manure>
 			</output>
 		</subType>
 
 		<!-- ===== Clydesdale | heavy x1.08 (17.3 hh) | coats: bay, seal_brown, black, chestnut ===== -->
-		<subType subType="HORSE_CLYDESDALE" fillTypeName="HORSE_CLYDESDALE" gender="female" minWeight="72" targetWeight="800" maxWeight="1440" breed="CLYDESDALE">
+		<subType subType="HORSE_CLYDESDALE" fillTypeName="HORSE_CLYDESDALE" gender="female" minWeight="78" targetWeight="800" maxWeight="1440" breed="CLYDESDALE">
+			<valueAnchor meat="2797"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="store/horseClydesdaleNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_clydesdale</description>
@@ -1078,11 +1128,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="4" value="0.26"/><key ageMonth="6" value="0.39"/><key ageMonth="12" value="0.61"/><key ageMonth="18" value="0.76"/><key ageMonth="24" value="0.88"/><key ageMonth="36" value="0.96"/><key ageMonth="54" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.3"/>
 			<rideable filename="models/horse/horseHeavy.xml"/>
 			<buyPrice><key ageMonth="0" value="550"/><key ageMonth="36" value="5500"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="440"/><key ageMonth="36" value="5500"/><key ageMonth="60" value="6050"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="430"/><key ageMonth="12" value="850"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="440"/><key ageMonth="6" value="1930"/><key ageMonth="24" value="2580"/><key ageMonth="36" value="3250"/><key ageMonth="60" value="4400"/><key ageMonth="120" value="4400"/><key ageMonth="144" value="3690"/><key ageMonth="180" value="2580"/><key ageMonth="216" value="1490"/><key ageMonth="240" value="960"/><key ageMonth="300" value="440"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="330"/><key ageMonth="6" value="495"/><key ageMonth="9" value="394"/><key ageMonth="13" value="318"/><key ageMonth="18" value="263"/><key ageMonth="24" value="223"/><key ageMonth="36" value="195"/><key ageMonth="60" value="264"/><key ageMonth="120" value="264"/><key ageMonth="144" value="221"/><key ageMonth="216" value="89"/><key ageMonth="240" value="57"/><key ageMonth="300" value="26"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="7"/><key ageMonth="18" value="114"/></straw>
 				<water><key ageMonth="0" value="14"/><key ageMonth="18" value="71"/></water>
@@ -1092,7 +1143,9 @@
 				<manure><key ageMonth="0" value="28"/><key ageMonth="18" value="285"/></manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_CLYDESDALE" fillTypeName="STALLION_CLYDESDALE" gender="male" minWeight="75" targetWeight="900" maxWeight="1565" breed="CLYDESDALE">
+		<subType subType="STALLION_CLYDESDALE" fillTypeName="STALLION_CLYDESDALE" gender="male" minWeight="85" targetWeight="900" maxWeight="1700" breed="CLYDESDALE">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="3147"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="store/horseClydesdaleNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_clydesdale</description>
@@ -1132,23 +1185,25 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="6" value="0.37"/><key ageMonth="12" value="0.6"/><key ageMonth="18" value="0.75"/><key ageMonth="24" value="0.86"/><key ageMonth="36" value="0.94"/><key ageMonth="66" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.3"/>
 			<rideable filename="models/horse/horseHeavy.xml"/>
 			<buyPrice><key ageMonth="0" value="720"/><key ageMonth="36" value="6600"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="550"/><key ageMonth="36" value="5950"/><key ageMonth="60" value="6600"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="420"/><key ageMonth="12" value="840"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="510"/><key ageMonth="6" value="2200"/><key ageMonth="24" value="2970"/><key ageMonth="36" value="3740"/><key ageMonth="60" value="5060"/><key ageMonth="120" value="5060"/><key ageMonth="144" value="4240"/><key ageMonth="180" value="2970"/><key ageMonth="216" value="1710"/><key ageMonth="240" value="1100"/><key ageMonth="300" value="510"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="380"/><key ageMonth="6" value="565"/><key ageMonth="9" value="451"/><key ageMonth="13" value="364"/><key ageMonth="18" value="301"/><key ageMonth="24" value="257"/><key ageMonth="36" value="224"/><key ageMonth="60" value="304"/><key ageMonth="120" value="304"/><key ageMonth="144" value="254"/><key ageMonth="216" value="102"/><key ageMonth="240" value="66"/><key ageMonth="300" value="31"/></transportPrice>
 			<input>
-				<straw><key ageMonth="0" value="7"/><key ageMonth="18" value="112"/></straw>
-				<water><key ageMonth="0" value="14"/><key ageMonth="18" value="70"/></water>
-				<food><key ageMonth="0" value="70"/><key ageMonth="18" value="560"/></food>
+				<straw><key ageMonth="0" value="7"/><key ageMonth="18" value="119"/></straw>
+				<water><key ageMonth="0" value="15"/><key ageMonth="18" value="74"/></water>
+				<food><key ageMonth="0" value="74"/><key ageMonth="18" value="595"/></food>
 			</input>
 			<output>
-				<manure><key ageMonth="0" value="28"/><key ageMonth="18" value="280"/></manure>
+				<manure><key ageMonth="0" value="30"/><key ageMonth="18" value="298"/></manure>
 			</output>
 		</subType>
 
 		<!-- ===== Shire | heavy x1.08 (17.3 hh) | coats: black, bay, seal_brown, gray ===== -->
-		<subType subType="HORSE_SHIRE" fillTypeName="HORSE_SHIRE" gender="female" minWeight="76" targetWeight="850" maxWeight="1530" breed="SHIRE">
+		<subType subType="HORSE_SHIRE" fillTypeName="HORSE_SHIRE" gender="female" minWeight="83" targetWeight="850" maxWeight="1530" breed="SHIRE">
+			<valueAnchor meat="2972"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="store/horseShireNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_shire</description>
@@ -1188,11 +1243,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="4" value="0.26"/><key ageMonth="6" value="0.39"/><key ageMonth="12" value="0.61"/><key ageMonth="18" value="0.76"/><key ageMonth="24" value="0.88"/><key ageMonth="36" value="0.96"/><key ageMonth="54" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.3"/>
 			<rideable filename="models/horse/horseHeavy.xml"/>
 			<buyPrice><key ageMonth="0" value="580"/><key ageMonth="36" value="5750"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="460"/><key ageMonth="36" value="5750"/><key ageMonth="60" value="6300"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="450"/><key ageMonth="12" value="890"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="460"/><key ageMonth="6" value="2010"/><key ageMonth="24" value="2700"/><key ageMonth="36" value="3390"/><key ageMonth="60" value="4600"/><key ageMonth="120" value="4600"/><key ageMonth="144" value="3850"/><key ageMonth="180" value="2700"/><key ageMonth="216" value="1550"/><key ageMonth="240" value="1000"/><key ageMonth="300" value="460"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="345"/><key ageMonth="6" value="518"/><key ageMonth="9" value="412"/><key ageMonth="13" value="332"/><key ageMonth="18" value="275"/><key ageMonth="24" value="233"/><key ageMonth="36" value="204"/><key ageMonth="60" value="276"/><key ageMonth="120" value="276"/><key ageMonth="144" value="231"/><key ageMonth="216" value="93"/><key ageMonth="240" value="60"/><key ageMonth="300" value="28"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="7"/><key ageMonth="18" value="119"/></straw>
 				<water><key ageMonth="0" value="15"/><key ageMonth="18" value="74"/></water>
@@ -1202,7 +1258,9 @@
 				<manure><key ageMonth="0" value="30"/><key ageMonth="18" value="298"/></manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_SHIRE" fillTypeName="STALLION_SHIRE" gender="male" minWeight="83" targetWeight="1000" maxWeight="1740" breed="SHIRE">
+		<subType subType="STALLION_SHIRE" fillTypeName="STALLION_SHIRE" gender="male" minWeight="94" targetWeight="1000" maxWeight="1885" breed="SHIRE">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="3496"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="store/horseShireNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_shire</description>
@@ -1242,23 +1300,25 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="6" value="0.37"/><key ageMonth="12" value="0.6"/><key ageMonth="18" value="0.75"/><key ageMonth="24" value="0.86"/><key ageMonth="36" value="0.94"/><key ageMonth="66" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.3"/>
 			<rideable filename="models/horse/horseHeavy.xml"/>
 			<buyPrice><key ageMonth="0" value="750"/><key ageMonth="36" value="6900"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="580"/><key ageMonth="36" value="6200"/><key ageMonth="60" value="6900"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="450"/><key ageMonth="12" value="910"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="530"/><key ageMonth="6" value="2300"/><key ageMonth="24" value="3100"/><key ageMonth="36" value="3910"/><key ageMonth="60" value="5290"/><key ageMonth="120" value="5290"/><key ageMonth="144" value="4430"/><key ageMonth="180" value="3100"/><key ageMonth="216" value="1780"/><key ageMonth="240" value="1150"/><key ageMonth="300" value="530"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="397"/><key ageMonth="6" value="591"/><key ageMonth="9" value="471"/><key ageMonth="13" value="381"/><key ageMonth="18" value="315"/><key ageMonth="24" value="269"/><key ageMonth="36" value="235"/><key ageMonth="60" value="317"/><key ageMonth="120" value="317"/><key ageMonth="144" value="266"/><key ageMonth="216" value="107"/><key ageMonth="240" value="69"/><key ageMonth="300" value="32"/></transportPrice>
 			<input>
-				<straw><key ageMonth="0" value="8"/><key ageMonth="18" value="121"/></straw>
-				<water><key ageMonth="0" value="15"/><key ageMonth="18" value="76"/></water>
-				<food><key ageMonth="0" value="76"/><key ageMonth="18" value="606"/></food>
+				<straw><key ageMonth="0" value="8"/><key ageMonth="18" value="129"/></straw>
+				<water><key ageMonth="0" value="16"/><key ageMonth="18" value="80"/></water>
+				<food><key ageMonth="0" value="80"/><key ageMonth="18" value="644"/></food>
 			</input>
 			<output>
-				<manure><key ageMonth="0" value="30"/><key ageMonth="18" value="303"/></manure>
+				<manure><key ageMonth="0" value="32"/><key ageMonth="18" value="322"/></manure>
 			</output>
 		</subType>
 
 		<!-- ===== Percheron | heavy x1.08 (17.3 hh) | coats: gray, black ===== -->
-		<subType subType="HORSE_PERCHERON" fillTypeName="HORSE_PERCHERON" gender="female" minWeight="72" targetWeight="800" maxWeight="1440" breed="PERCHERON">
+		<subType subType="HORSE_PERCHERON" fillTypeName="HORSE_PERCHERON" gender="female" minWeight="78" targetWeight="800" maxWeight="1440" breed="PERCHERON">
+			<valueAnchor meat="2797"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="store/horsePercheronNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_percheron</description>
@@ -1298,11 +1358,12 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="22" durationMonth="11" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="4" value="0.26"/><key ageMonth="6" value="0.39"/><key ageMonth="12" value="0.61"/><key ageMonth="18" value="0.76"/><key ageMonth="24" value="0.88"/><key ageMonth="36" value="0.96"/><key ageMonth="54" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.3"/>
 			<rideable filename="models/horse/horseHeavy.xml"/>
 			<buyPrice><key ageMonth="0" value="520"/><key ageMonth="36" value="5250"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="420"/><key ageMonth="36" value="5250"/><key ageMonth="60" value="5800"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="430"/><key ageMonth="12" value="850"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="420"/><key ageMonth="6" value="1840"/><key ageMonth="24" value="2470"/><key ageMonth="36" value="3100"/><key ageMonth="60" value="4200"/><key ageMonth="120" value="4200"/><key ageMonth="144" value="3520"/><key ageMonth="180" value="2470"/><key ageMonth="216" value="1420"/><key ageMonth="240" value="910"/><key ageMonth="300" value="420"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="315"/><key ageMonth="6" value="472"/><key ageMonth="9" value="376"/><key ageMonth="13" value="303"/><key ageMonth="18" value="251"/><key ageMonth="24" value="213"/><key ageMonth="36" value="186"/><key ageMonth="60" value="252"/><key ageMonth="120" value="252"/><key ageMonth="144" value="211"/><key ageMonth="216" value="85"/><key ageMonth="240" value="55"/><key ageMonth="300" value="25"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="7"/><key ageMonth="18" value="114"/></straw>
 				<water><key ageMonth="0" value="14"/><key ageMonth="18" value="71"/></water>
@@ -1312,7 +1373,9 @@
 				<manure><key ageMonth="0" value="28"/><key ageMonth="18" value="285"/></manure>
 			</output>
 		</subType>
-		<subType subType="STALLION_PERCHERON" fillTypeName="STALLION_PERCHERON" gender="male" minWeight="79" targetWeight="950" maxWeight="1650" breed="PERCHERON">
+		<subType subType="STALLION_PERCHERON" fillTypeName="STALLION_PERCHERON" gender="male" minWeight="90" targetWeight="950" maxWeight="1790" breed="PERCHERON">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="3321"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="16" image="store/horsePercheronNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_percheron</description>
@@ -1352,23 +1415,25 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="24" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="6" value="0.37"/><key ageMonth="12" value="0.6"/><key ageMonth="18" value="0.75"/><key ageMonth="24" value="0.86"/><key ageMonth="36" value="0.94"/><key ageMonth="66" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0.3"/>
 			<rideable filename="models/horse/horseHeavy.xml"/>
 			<buyPrice><key ageMonth="0" value="680"/><key ageMonth="36" value="6300"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="520"/><key ageMonth="36" value="5650"/><key ageMonth="60" value="6300"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="440"/><key ageMonth="12" value="870"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="480"/><key ageMonth="6" value="2100"/><key ageMonth="24" value="2840"/><key ageMonth="36" value="3570"/><key ageMonth="60" value="4830"/><key ageMonth="120" value="4830"/><key ageMonth="144" value="4040"/><key ageMonth="180" value="2840"/><key ageMonth="216" value="1630"/><key ageMonth="240" value="1050"/><key ageMonth="300" value="480"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="362"/><key ageMonth="6" value="540"/><key ageMonth="9" value="430"/><key ageMonth="13" value="348"/><key ageMonth="18" value="288"/><key ageMonth="24" value="246"/><key ageMonth="36" value="214"/><key ageMonth="60" value="290"/><key ageMonth="120" value="290"/><key ageMonth="144" value="243"/><key ageMonth="216" value="98"/><key ageMonth="240" value="63"/><key ageMonth="300" value="29"/></transportPrice>
 			<input>
-				<straw><key ageMonth="0" value="7"/><key ageMonth="18" value="117"/></straw>
-				<water><key ageMonth="0" value="15"/><key ageMonth="18" value="73"/></water>
-				<food><key ageMonth="0" value="73"/><key ageMonth="18" value="583"/></food>
+				<straw><key ageMonth="0" value="8"/><key ageMonth="18" value="124"/></straw>
+				<water><key ageMonth="0" value="15"/><key ageMonth="18" value="77"/></water>
+				<food><key ageMonth="0" value="77"/><key ageMonth="18" value="620"/></food>
 			</input>
 			<output>
-				<manure><key ageMonth="0" value="29"/><key ageMonth="18" value="291"/></manure>
+				<manure><key ageMonth="0" value="31"/><key ageMonth="18" value="310"/></manure>
 			</output>
 		</subType>
 
 		<!-- ===== DONKEY Irish Donkey | 1.04 m | coats: grey_dun, light_grey, brown, black, skewbald, skewbald_brown ===== -->
-		<subType subType="JENNY_IRISH" fillTypeName="JENNY_IRISH" gender="female" minWeight="17" targetWeight="190" maxWeight="340" breed="IRISH_DONKEY">
+		<subType subType="JENNY_IRISH" fillTypeName="JENNY_IRISH" gender="female" minWeight="19" targetWeight="190" maxWeight="340" breed="IRISH_DONKEY">
+			<valueAnchor meat="245"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="25" image="store/donkeyIrishNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_irish_donkey</description>
@@ -1404,10 +1469,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="17" durationMonth="12" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="4" value="0.26"/><key ageMonth="6" value="0.39"/><key ageMonth="12" value="0.61"/><key ageMonth="18" value="0.76"/><key ageMonth="24" value="0.88"/><key ageMonth="36" value="0.96"/><key ageMonth="54" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0"/>
 			<buyPrice><key ageMonth="0" value="70"/><key ageMonth="36" value="700"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="60"/><key ageMonth="36" value="700"/><key ageMonth="60" value="750"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="150"/><key ageMonth="12" value="290"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="60"/><key ageMonth="6" value="250"/><key ageMonth="24" value="330"/><key ageMonth="36" value="410"/><key ageMonth="60" value="560"/><key ageMonth="120" value="560"/><key ageMonth="144" value="470"/><key ageMonth="180" value="330"/><key ageMonth="216" value="190"/><key ageMonth="240" value="120"/><key ageMonth="300" value="60"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="42"/><key ageMonth="6" value="63"/><key ageMonth="9" value="50"/><key ageMonth="13" value="40"/><key ageMonth="18" value="33"/><key ageMonth="24" value="28"/><key ageMonth="36" value="25"/><key ageMonth="60" value="34"/><key ageMonth="120" value="34"/><key ageMonth="144" value="28"/><key ageMonth="216" value="11"/><key ageMonth="240" value="7"/><key ageMonth="300" value="3"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="2"/><key ageMonth="18" value="39"/></straw>
 				<water><key ageMonth="0" value="5"/><key ageMonth="18" value="24"/></water>
@@ -1417,7 +1483,9 @@
 				<manure><key ageMonth="0" value="7"/><key ageMonth="18" value="73"/></manure>
 			</output>
 		</subType>
-		<subType subType="JACK_IRISH" fillTypeName="JACK_IRISH" gender="male" minWeight="18" targetWeight="210" maxWeight="365" breed="IRISH_DONKEY">
+		<subType subType="JACK_IRISH" fillTypeName="JACK_IRISH" gender="male" minWeight="20" targetWeight="210" maxWeight="395" breed="IRISH_DONKEY">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="259"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="25" image="store/donkeyIrishNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_irish_donkey</description>
@@ -1453,22 +1521,24 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="17" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="6" value="0.37"/><key ageMonth="12" value="0.6"/><key ageMonth="18" value="0.75"/><key ageMonth="24" value="0.86"/><key ageMonth="36" value="0.94"/><key ageMonth="66" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0"/>
-			<buyPrice><key ageMonth="0" value="90"/><key ageMonth="36" value="850"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="70"/><key ageMonth="36" value="750"/><key ageMonth="60" value="850"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="140"/><key ageMonth="12" value="280"/></transportPrice>
+			<buyPrice><key ageMonth="0" value="90"/><key ageMonth="36" value="840"/></buyPrice>
+			<sellPrice><key ageMonth="0" value="60"/><key ageMonth="6" value="280"/><key ageMonth="24" value="380"/><key ageMonth="36" value="480"/><key ageMonth="60" value="640"/><key ageMonth="120" value="640"/><key ageMonth="144" value="540"/><key ageMonth="180" value="380"/><key ageMonth="216" value="220"/><key ageMonth="240" value="140"/><key ageMonth="300" value="60"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="48"/><key ageMonth="6" value="72"/><key ageMonth="9" value="57"/><key ageMonth="13" value="46"/><key ageMonth="18" value="38"/><key ageMonth="24" value="33"/><key ageMonth="36" value="29"/><key ageMonth="60" value="39"/><key ageMonth="120" value="39"/><key ageMonth="144" value="32"/><key ageMonth="216" value="13"/><key ageMonth="240" value="8"/><key ageMonth="300" value="4"/></transportPrice>
 			<input>
-				<straw><key ageMonth="0" value="2"/><key ageMonth="18" value="38"/></straw>
-				<water><key ageMonth="0" value="5"/><key ageMonth="18" value="23"/></water>
-				<food><key ageMonth="0" value="18"/><key ageMonth="18" value="141"/></food>
+				<straw><key ageMonth="0" value="2"/><key ageMonth="18" value="40"/></straw>
+				<water><key ageMonth="0" value="5"/><key ageMonth="18" value="25"/></water>
+				<food><key ageMonth="0" value="19"/><key ageMonth="18" value="150"/></food>
 			</input>
 			<output>
-				<manure><key ageMonth="0" value="7"/><key ageMonth="18" value="70"/></manure>
+				<manure><key ageMonth="0" value="7"/><key ageMonth="18" value="75"/></manure>
 			</output>
 		</subType>
 
 		<!-- ===== DONKEY Poitou Donkey | 1.41 m | coats: poitou_bay, poitou_black ===== -->
-		<subType subType="JENNY_POITOU" fillTypeName="JENNY_POITOU" gender="female" minWeight="36" targetWeight="400" maxWeight="720" breed="POITOU_DONKEY">
+		<subType subType="JENNY_POITOU" fillTypeName="JENNY_POITOU" gender="female" minWeight="39" targetWeight="400" maxWeight="720" breed="POITOU_DONKEY">
+			<valueAnchor meat="874"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="29" image="store/donkeyPoitouNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_poitou_donkey</description>
@@ -1504,10 +1574,11 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="17" durationMonth="12" minHealthFactor="0.75"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="4" value="0.26"/><key ageMonth="6" value="0.39"/><key ageMonth="12" value="0.61"/><key ageMonth="18" value="0.76"/><key ageMonth="24" value="0.88"/><key ageMonth="36" value="0.96"/><key ageMonth="54" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0"/>
 			<buyPrice><key ageMonth="0" value="250"/><key ageMonth="36" value="2500"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="200"/><key ageMonth="36" value="2500"/><key ageMonth="60" value="2750"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="250"/><key ageMonth="12" value="510"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="200"/><key ageMonth="6" value="880"/><key ageMonth="24" value="1180"/><key ageMonth="36" value="1480"/><key ageMonth="60" value="2000"/><key ageMonth="120" value="2000"/><key ageMonth="144" value="1680"/><key ageMonth="180" value="1180"/><key ageMonth="216" value="680"/><key ageMonth="240" value="440"/><key ageMonth="300" value="200"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="150"/><key ageMonth="6" value="225"/><key ageMonth="9" value="179"/><key ageMonth="13" value="144"/><key ageMonth="18" value="120"/><key ageMonth="24" value="102"/><key ageMonth="36" value="88"/><key ageMonth="60" value="120"/><key ageMonth="120" value="120"/><key ageMonth="144" value="100"/><key ageMonth="216" value="40"/><key ageMonth="240" value="26"/><key ageMonth="300" value="12"/></transportPrice>
 			<input>
 				<straw><key ageMonth="0" value="4"/><key ageMonth="18" value="68"/></straw>
 				<water><key ageMonth="0" value="8"/><key ageMonth="18" value="42"/></water>
@@ -1517,7 +1588,9 @@
 				<manure><key ageMonth="0" value="15"/><key ageMonth="18" value="152"/></manure>
 			</output>
 		</subType>
-		<subType subType="JACK_POITOU" fillTypeName="JACK_POITOU" gender="male" minWeight="38" targetWeight="450" maxWeight="785" breed="POITOU_DONKEY">
+		<subType subType="JACK_POITOU" fillTypeName="JACK_POITOU" gender="male" minWeight="42" targetWeight="450" maxWeight="850" breed="POITOU_DONKEY">
+			<valueMeat finishAgeMonth="66"/>
+			<valueAnchor meat="926"/>
 			<visuals>
 				<visual minAge="0" visualAnimalIndex="29" image="store/donkeyPoitouNewborn.dds" canBeBought="true"><!-- newborn -->
 					<description>$l10n_breed_desc_poitou_donkey</description>
@@ -1553,17 +1626,18 @@
 				</visual>
 			</visuals>
 			<reproduction minAgeMonth="17" supported="false"/>
+			<growth><key ageMonth="0" value="0"/><key ageMonth="6" value="0.37"/><key ageMonth="12" value="0.6"/><key ageMonth="18" value="0.75"/><key ageMonth="24" value="0.86"/><key ageMonth="36" value="0.94"/><key ageMonth="66" value="1"/></growth>
 			<health increasePerHour="10" decreasePerHour="8" thresholdFactor="0.45" ridingThreshold="0"/>
 			<buyPrice><key ageMonth="0" value="320"/><key ageMonth="36" value="3000"/></buyPrice>
-			<sellPrice><key ageMonth="0" value="250"/><key ageMonth="36" value="2700"/><key ageMonth="60" value="3000"/></sellPrice>
-			<transportPrice><key ageMonth="0" value="250"/><key ageMonth="12" value="500"/></transportPrice>
+			<sellPrice><key ageMonth="0" value="230"/><key ageMonth="6" value="1000"/><key ageMonth="24" value="1350"/><key ageMonth="36" value="1700"/><key ageMonth="60" value="2300"/><key ageMonth="120" value="2300"/><key ageMonth="144" value="1920"/><key ageMonth="180" value="1350"/><key ageMonth="216" value="780"/><key ageMonth="240" value="500"/><key ageMonth="300" value="230"/></sellPrice>
+			<transportPrice><key ageMonth="0" value="172"/><key ageMonth="6" value="257"/><key ageMonth="9" value="205"/><key ageMonth="13" value="166"/><key ageMonth="18" value="137"/><key ageMonth="24" value="117"/><key ageMonth="36" value="102"/><key ageMonth="60" value="138"/><key ageMonth="120" value="138"/><key ageMonth="144" value="116"/><key ageMonth="216" value="46"/><key ageMonth="240" value="30"/><key ageMonth="300" value="14"/></transportPrice>
 			<input>
-				<straw><key ageMonth="0" value="4"/><key ageMonth="18" value="67"/></straw>
-				<water><key ageMonth="0" value="8"/><key ageMonth="18" value="42"/></water>
-				<food><key ageMonth="0" value="37"/><key ageMonth="18" value="300"/></food>
+				<straw><key ageMonth="0" value="4"/><key ageMonth="18" value="71"/></straw>
+				<water><key ageMonth="0" value="9"/><key ageMonth="18" value="44"/></water>
+				<food><key ageMonth="0" value="40"/><key ageMonth="18" value="318"/></food>
 			</input>
 			<output>
-				<manure><key ageMonth="0" value="15"/><key ageMonth="18" value="150"/></manure>
+				<manure><key ageMonth="0" value="16"/><key ageMonth="18" value="159"/></manure>
 			</output>
 		</subType>
 	</animal>

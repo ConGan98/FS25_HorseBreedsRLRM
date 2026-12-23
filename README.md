@@ -24,7 +24,9 @@ star or a blaze, white socks or stockings, and on some breeds a roan, piebald or
 
 - **[Realistic Livestock – Ritter (FS25_RealisticLivestockRM)](https://github.com/rittermod/FS25_RealisticLivestockRM)** — **required.**
   This pack is a bridge for RLRM and does nothing on its own. It lists RLRM as a required mod, so the
-  game's mod screen warns you if RLRM isn't turned on.
+  game's mod screen warns you if RLRM isn't turned on. The breeds' weights, growth and values are set for
+  **RLRM 1.5** and checked against its 1.5.0.0 release. With an older RLRM the prices won't match the
+  tables below.
 
 ## Installation
 
@@ -36,6 +38,11 @@ star or a blaze, white socks or stockings, and on some breeds a roan, piebald or
 After loading the mod for the first time, **refresh the animal dealer** so the new breeds show up in
 the buy list. Until the dealer is refreshed it will keep showing its old stock and the new breeds
 won't appear.
+
+### Updating from 0.10.0.0 or earlier
+Refresh the animal dealer again so its stock is made with RLRM 1.5's weights and values. The horses you
+already have keep their weights and carry on growing on the new growth curves, but most are worth less than
+before, because RLRM 1.5 lowered horse prices to match real ones.
 
 ## Breeds in this pack
 
@@ -50,21 +57,21 @@ the grown stallion. Each shows a typical horse of the breed with its coat, marki
 the pack's own models.
 
 <!-- BEGIN breed table -->
-| Breed | Size | Coats | Mare / Stallion | Feed | Riding need | Buy → Sell (mare, 3 yrs) |
-|-------|------|-------|----------------:|-----:|:-----------:|-------------------------:|
-| Draught | standard, 1.68 m (16.2 hh) | Grey, Bay, Chestnut, Seal Brown, Black | 600 / 700 kg | 436 | light (0.35) | 5750 → 5750 |
-| Sport Horse | standard, 1.68 m (16.2 hh) | Bay, Seal Brown, Chestnut, Grey, Black | 550 / 620 kg | 430 | high (0.45) | 6750 → 6750 |
-| Connemara Pony | pony, 1.44 m (14.1 hh) | Grey, Dun, Bay, Seal Brown, Black, Palomino | 360 / 400 kg | 281 | light (0.35) | 4250 → 4250 |
-| Cob | small, 1.55 m (15.1 hh) | Pinto | 550 / 625 kg | 365 | low (0.3) | 4000 → 4000 |
-| Thoroughbred | standard, 1.68 m (16.2 hh) | Bay, Seal Brown, Chestnut, Black, Grey | 480 / 520 kg | 446 | very high (0.55) | 8000 → 8000 |
-| Arabian | small, 1.55 m (15.1 hh) | Grey, Bay, Chestnut, Black | 420 / 450 kg | 316 | high (0.5) | 7000 → 7000 |
-| Quarter Horse | small, 1.55 m (15.1 hh) | Chestnut, Bay, Seal Brown, Palomino, Dun, Black, Grey | 500 / 560 kg | 380 | average (0.4) | 6000 → 6000 |
-| Friesian | standard, 1.68 m (16.2 hh) | Black | 600 / 680 kg | 459 | average (0.4) | 8000 → 8000 |
-| Haflinger | pony, 1.44 m (14.1 hh) | Palomino, Chestnut | 420 / 470 kg | 298 | low (0.3) | 4500 → 4500 |
-| Clydesdale | heavy, 1.81 m (17.3 hh) | Bay, Seal Brown, Black, Chestnut | 800 / 900 kg | 569 | low (0.3) | 5500 → 5500 |
-| Shire | heavy, 1.81 m (17.3 hh) | Black, Bay, Seal Brown, Grey | 850 / 1000 kg | 596 | low (0.3) | 5750 → 5750 |
-| Percheron | heavy, 1.81 m (17.3 hh) | Grey, Black | 800 / 950 kg | 569 | low (0.3) | 5250 → 5250 |
-| *RLRM base horse* | *standard* | *one coat each* | *500 / 575 kg* | *400* | *average (0.4)* | *5000 → 5000* |
+| Breed | Size | Coats | Mare / Stallion | Feed | Riding need | Mare at 5–10 yrs: never ridden – fit |
+|-------|------|-------|----------------:|-----:|:-----------:|----------------------------------:|
+| Draught | standard, 1.68 m (16.2 hh) | Grey, Bay, Chestnut, Seal Brown, Black | 600 / 700 kg | 436 | light (0.35) | 4600 – 7480 |
+| Sport Horse | standard, 1.68 m (16.2 hh) | Bay, Seal Brown, Chestnut, Grey, Black | 550 / 620 kg | 430 | high (0.45) | 5400 – 8780 |
+| Connemara Pony | pony, 1.44 m (14.1 hh) | Grey, Dun, Bay, Seal Brown, Black, Palomino | 360 / 400 kg | 281 | light (0.35) | 3400 – 5520 |
+| Cob | small, 1.55 m (15.1 hh) | Pinto | 550 / 625 kg | 365 | low (0.3) | 3200 – 5200 |
+| Thoroughbred | standard, 1.68 m (16.2 hh) | Bay, Seal Brown, Chestnut, Black, Grey | 480 / 520 kg | 446 | very high (0.55) | 6400 – 10400 |
+| Arabian | small, 1.55 m (15.1 hh) | Grey, Bay, Chestnut, Black | 420 / 450 kg | 316 | high (0.5) | 5600 – 9100 |
+| Quarter Horse | small, 1.55 m (15.1 hh) | Chestnut, Bay, Seal Brown, Palomino, Dun, Black, Grey | 500 / 560 kg | 380 | average (0.4) | 4800 – 7800 |
+| Friesian | standard, 1.68 m (16.2 hh) | Black | 600 / 680 kg | 459 | average (0.4) | 6400 – 10400 |
+| Haflinger | pony, 1.44 m (14.1 hh) | Palomino, Chestnut | 420 / 470 kg | 298 | low (0.3) | 3600 – 5850 |
+| Clydesdale | heavy, 1.81 m (17.3 hh) | Bay, Seal Brown, Black, Chestnut | 800 / 900 kg | 569 | low (0.3) | 4400 – 7150 |
+| Shire | heavy, 1.81 m (17.3 hh) | Black, Bay, Seal Brown, Grey | 850 / 1000 kg | 596 | low (0.3) | 4600 – 7480 |
+| Percheron | heavy, 1.81 m (17.3 hh) | Grey, Black | 800 / 950 kg | 569 | low (0.3) | 4200 – 6820 |
+| *RLRM base horse* | *standard* | *one coat each* | *500 / 530 kg* | *400* | *average (0.4)* | *4000 – 6500* |
 <!-- END breed table -->
 
 **How to read the numbers**
@@ -76,12 +83,17 @@ the pack's own models.
 - **Feed** — the adult's daily food; water, straw and manure go up and down with it. Heavy horses eat the
   most, Thoroughbreds eat more than their size (hard keepers), cobs, ponies and the Haflinger less.
 - **Riding need** — how much of the daily riding a horse needs to keep its fitness (the base game uses
-  0.4). Fitness feeds into health and sell price, so a Thoroughbred with "very high" needs riding nearly
-  every day, while the heavy horses and the cob stay fit on little.
-- **Buy → Sell** — a 3-year-old mare's price; stallions cost a little more. RLRM also scales the sell
-  price by health, fitness, riding and cleanliness.
+  0.4). Fitness feeds into the sell price, so a Thoroughbred with "very high" needs riding nearly every
+  day to fetch its best price, while the heavy horses and the cob stay fit on little. (A horse's health
+  comes from its feed alone: riding and fitness don't change it.)
+- **Mare at 5–10 yrs** — what a healthy, clean mare is worth with RLRM 1.5 at the age she's worth the most:
+  never ridden – fully fit and ridden that day. Stallions are worth a little more. Younger horses are worth
+  less (a 3-year-old about three quarters), and the value falls after 10 years. Poor health and dirt lower
+  it too. RLRM 1.5 also gives every horse a meat value (about 3.5 per kg when grown), and a healthy horse
+  never sells for less than that, however old. Only the day's own ride counts, so ride a horse on the day you
+  sell it.
 
-All stats are factors on RLRM's own horse (a 500 kg mare and a 575 kg stallion), so nothing is wildly
+All stats are factors on RLRM 1.5's own horse (a 500 kg mare and a 530 kg stallion), so nothing is wildly
 out of line with the base horses. Each breed shows a short info line in the purchase menu, and the pack
 is translated into 9 languages (EN, DE, FR, IT, ES, NL, PL, PT, RU).
 
@@ -154,6 +166,10 @@ long legs. The young models are reshaped from the horse bone by bone (each leg b
 the head by their own factors), so every stage moves with the base game's animations in its own
 proportions, with its hooves on the ground, and walks with a shorter, quicker stride. A horse changes to the
 next stage's model as it ages, and keeps its coat.
+
+Foals put on weight on RLRM 1.5's horse growth curve, fastest in their first year: a filly is nearly half
+her adult weight at 6 months and about three quarters at 18 months, and fully grown at 4½ years. Colts
+grow a little slower and finish at 5½ years. Donkeys grow the same way.
 
 ## Stallions and geldings
 
@@ -297,10 +313,10 @@ Two donkey breeds, each as a **jenny** (female) and a **jack** (male):
 </p>
 
 <!-- BEGIN donkey table -->
-| Breed | Height | Coats | Jenny / Jack | Feed | Buy → Sell (jenny, 3 yrs) |
-|-------|--------|-------|-------------:|-----:|--------------------------:|
-| Irish Donkey | 1.04 m (10.1 hh) | grey dun, light grey, brown, black, skewbald, skewbald brown | 190 / 210 kg | 145 | 700 → 700 |
-| Poitou Donkey | 1.41 m (13.3 hh) | bay, black | 400 / 450 kg | 305 | 2500 → 2500 |
+| Breed | Height | Coats | Jenny / Jack | Feed | Jenny at 5–10 yrs |
+|-------|--------|-------|-------------:|-----:|---------------:|
+| Irish Donkey | 1.04 m (10.1 hh) | grey dun, light grey, brown, black, skewbald, skewbald brown | 190 / 210 kg | 145 | 700 |
+| Poitou Donkey | 1.41 m (13.3 hh) | bay, black | 400 / 450 kg | 305 | 2500 |
 <!-- END donkey table -->
 
 - **Irish Donkey**: the small, hardy donkey of Irish farms. It's mostly grey-dun with the dark cross on its

@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.10.1.0 — 2026-12-23
+
+### Changed
+- **Prices for RLRM 1.5.** RLRM 1.5 values every horse on two things: its meat, and what it's worth as a
+  horse you keep and ride. A horse sells for whichever is higher, and the pack's breeds now have both:
+  - **Value as a horse:** RLRM 1.5 follows real European horse prices by age, so most horses are worth less
+    than before. They're worth the most from 5 to 10 years old and lose value after that. A healthy mare in
+    those years is worth 3200 (Cob) to 6400 (Thoroughbred, Friesian) never ridden, and 5200 to 10400 fully fit
+    and ridden that day. A healthy, clean donkey jenny is worth 700 (Irish) or 2500 (Poitou).
+  - **Meat value:** about 3.5 per kg of a horse breed's adult weight, as for RLRM's own horses. That's 1259 for
+    a Connemara mare and 3496 for a Shire stallion. An old horse sells for this. A donkey's meat value goes
+    by its price instead: 245 for an Irish jenny, 874 for a Poitou jenny.
+- **Growth curves.** Foals and donkey foals now grow on RLRM 1.5's horse growth curves, fastest in their
+  first year, instead of in a straight line. Mares and jennies are fully grown at 4½ years, stallions and
+  jacks at 5½.
+- **Weights follow RLRM 1.5's horse.** Foals are a little heavier at birth, and a stallion's or jack's top
+  weight is higher. The breeds' adult weights don't change.
+- **Stallions and jacks eat about 6 % more.** The pack's feed is scaled from RLRM's own stallion, which RLRM
+  1.5 made lighter (530 kg, was 575) without cutting its feed.
+- **Transport fees** follow RLRM 1.5: they go by the breed's price and the horse's age, so moving a grown
+  horse costs less than half what it did for most breeds.
+- **Donkeys in RLRM 1.5's animal details** show only their cleanliness, as on RLRM's other screens: no
+  fitness or daily riding.
+- **Needs RLRM 1.5** for these prices (checked against the 1.5.0.0 release). With an older RLRM the
+  prices won't match the README tables.
+- After updating, refresh the animal dealer so its stock is made with the new weights and values. The horses
+  you already have keep their weights, but most are worth less than before.
+
+### Fixed
+- The README said fitness feeds into a horse's health. It doesn't: RLRM sets a horse's health from its feed
+  alone. Riding and fitness only change its price.
+
 ## 0.10.0.0
 
 ### Added

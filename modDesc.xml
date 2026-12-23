@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="107">
 	<author>Con_Gan</author>
-	<version>0.10.0.0</version>
+	<version>0.10.1.0</version>
 	<title>
 		<en>Horse Breeds Pack for RLRM</en>
 		<de>Pferderassen-Paket für RLRM</de>
@@ -27,7 +27,7 @@ In the livestock trailer every horse looks as it does in the paddock: its own co
 
 Two donkey breeds, as jenny and jack: the small, hardy Irish Donkey (grey-dun with the dark shoulder cross, light grey, brown, black or skewbald) and the rare giant Poitou Donkey with its long shaggy coat. The game has no donkey animal, so donkeys are added as horses with limits: they're listed among the horses, live with them and move like them. Donkeys grow up through the same four stages, but they can't be ridden and need no riding: a healthy, clean donkey sells for its full price. They breed only with donkeys and bray instead of neighing.
 
-Requires Realistic Livestock - Ritter (FS25_RealisticLivestockRM). Refresh the animal dealer after loading the mod for the first time.]]></en>
+Requires Realistic Livestock - Ritter 1.5 or newer (FS25_RealisticLivestockRM): the breeds' weights, growth and values are set for its 1.5 prices. Refresh the animal dealer after loading the mod for the first time.]]></en>
 		<de><![CDATA[Fuegt Realistic Livestock - Ritter 12 echte Pferderassen und 2 Eselrassen hinzu: Draught, Sportpferd, Connemara-Pony, Cob, Englisches Vollblut, Araber, Quarter Horse, Friese, Haflinger, Clydesdale, Shire Horse und Percheron - jeweils als Stute und Hengst, mit ausgewogenen Werten.
 
 Jede Rasse kommt in ihren echten Fellfarben zur Welt (ein Friese ist immer ein Rappe, ein Connemara meist Schimmel oder Falbe, ein Quarter Horse gibt es in sieben Farben), und jedes Pferd behaelt seine Farbe ein Leben lang - auch beim Reiten. Die Rassen unterscheiden sich in Gewicht, Preis, Futter und darin, wie viel Reiten sie brauchen, um fit zu bleiben: ein Vollblut ist am wertvollsten, frisst aber mehr und braucht viel Reiten, Cobs, Ponys und Kaltblueter sind mit wenig zufrieden.
@@ -48,7 +48,7 @@ Im Viehanhaenger sieht jedes Pferd aus wie auf der Weide: mit seinem eigenen Fel
 
 Zwei Eselrassen, als Stute und Hengst: der kleine, robuste Irische Esel (graufalb mit dunklem Schulterkreuz, hellgrau, braun, schwarz oder gescheckt) und der seltene, riesige Poitou-Esel mit seinem langen, zotteligen Fell. Das Spiel kennt kein Eseltier, daher sind Esel als Pferde mit Einschraenkungen eingebaut: Sie stehen bei den Pferden in der Liste, leben mit ihnen und bewegen sich wie sie. Esel wachsen in denselben vier Stufen heran, koennen aber nicht geritten werden und brauchen kein Reiten: ein gesunder, sauberer Esel bringt den vollen Preis. Sie paaren sich nur mit Eseln und iahen statt zu wiehern.
 
-Benoetigt Realistic Livestock - Ritter (FS25_RealisticLivestockRM). Nach dem ersten Laden des Mods den Tierhaendler aktualisieren.]]></de>
+Benoetigt Realistic Livestock - Ritter 1.5 oder neuer (FS25_RealisticLivestockRM): Gewichte, Wachstum und Werte der Rassen sind auf dessen Preise ab 1.5 abgestimmt. Nach dem ersten Laden des Mods den Tierhaendler aktualisieren.]]></de>
 	</description>
 	<iconFilename>icon.dds</iconFilename>
 	<multiplayer supported="true"/>
