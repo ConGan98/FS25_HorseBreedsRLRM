@@ -3,13 +3,13 @@
 <l10n>
 	<texts>
 		<!-- Breed display names -->
-		<text name="breed_irish_draught" text="Упряжная"/>
-		<text name="breed_irish_sport_horse" text="Спортивная"/>
-		<text name="breed_connemara" text="Коннемара"/>
-		<text name="breed_irish_cob" text="Коб"/>
+		<text name="breed_irish_draught" text="Ирландская упряжная"/>
+		<text name="breed_irish_sport_horse" text="Ирландская спортивная"/>
+		<text name="breed_connemara" text="Коннемарский пони"/>
+		<text name="breed_irish_cob" text="Ирландский коб"/>
 		<text name="breed_thoroughbred" text="Чистокровная верховая"/>
 		<text name="breed_arabian" text="Арабская"/>
-		<text name="breed_quarter_horse" text="Квотерхорс"/>
+		<text name="breed_quarter_horse" text="Американский квортерхорс"/>
 		<text name="breed_friesian" text="Фризская"/>
 		<text name="breed_haflinger" text="Хафлингер"/>
 		<text name="breed_clydesdale" text="Клейдесдаль"/>
@@ -29,39 +29,39 @@
 		<text name="breed_desc_shire" text="Английский тяжеловоз, самая крупная порода - больше всех ест и пьёт, хватает немного езды."/>
 		<text name="breed_desc_percheron" text="Французский тяжеловоз, серый или вороной - мощный и спокойный, много ест, хватает немного езды."/>
 		<!-- Fill type titles: HORSE_* = mare, STALLION_* = stallion -->
-		<text name="fillType_horse_irish_draught" text="Кобыла (Упряжная)"/>
-		<text name="fillType_stallion_irish_draught" text="Жеребец (Упряжная)"/>
-		<text name="fillType_horse_irish_sport_horse" text="Кобыла (Спортивная)"/>
-		<text name="fillType_stallion_irish_sport_horse" text="Жеребец (Спортивная)"/>
-		<text name="fillType_horse_connemara" text="Кобыла (Коннемара)"/>
-		<text name="fillType_stallion_connemara" text="Жеребец (Коннемара)"/>
-		<text name="fillType_horse_irish_cob" text="Кобыла (Коб)"/>
-		<text name="fillType_stallion_irish_cob" text="Жеребец (Коб)"/>
-		<text name="fillType_horse_thoroughbred" text="Кобыла (Чистокровная верховая)"/>
-		<text name="fillType_stallion_thoroughbred" text="Жеребец (Чистокровная верховая)"/>
-		<text name="fillType_horse_arabian" text="Кобыла (Арабская)"/>
-		<text name="fillType_stallion_arabian" text="Жеребец (Арабская)"/>
-		<text name="fillType_horse_quarter_horse" text="Кобыла (Квотерхорс)"/>
-		<text name="fillType_stallion_quarter_horse" text="Жеребец (Квотерхорс)"/>
-		<text name="fillType_horse_friesian" text="Кобыла (Фризская)"/>
-		<text name="fillType_stallion_friesian" text="Жеребец (Фризская)"/>
-		<text name="fillType_horse_haflinger" text="Кобыла (Хафлингер)"/>
-		<text name="fillType_stallion_haflinger" text="Жеребец (Хафлингер)"/>
-		<text name="fillType_horse_clydesdale" text="Кобыла (Клейдесдаль)"/>
-		<text name="fillType_stallion_clydesdale" text="Жеребец (Клейдесдаль)"/>
-		<text name="fillType_horse_shire" text="Кобыла (Шайр)"/>
-		<text name="fillType_stallion_shire" text="Жеребец (Шайр)"/>
-		<text name="fillType_horse_percheron" text="Кобыла (Першерон)"/>
-		<text name="fillType_stallion_percheron" text="Жеребец (Першерон)"/>
+		<text name="fillType_horse_irish_draught" text="Ирландская упряжная кобыла"/>
+		<text name="fillType_stallion_irish_draught" text="Ирландский упряжной жеребец"/>
+		<text name="fillType_horse_irish_sport_horse" text="Ирландская спортивная кобыла"/>
+		<text name="fillType_stallion_irish_sport_horse" text="Ирландский спортивный жеребец"/>
+		<text name="fillType_horse_connemara" text="Коннемарская пони кобыла"/>
+		<text name="fillType_stallion_connemara" text="Коннемарский пони жеребец"/>
+		<text name="fillType_horse_irish_cob" text="Ирландская коб кобыла"/>
+		<text name="fillType_stallion_irish_cob" text="Ирландский коб жеребец"/>
+		<text name="fillType_horse_thoroughbred" text="Чистокровная верховая кобыла"/>
+		<text name="fillType_stallion_thoroughbred" text="Чистокровный верховой жеребец"/>
+		<text name="fillType_horse_arabian" text="Арабская кобыла"/>
+		<text name="fillType_stallion_arabian" text="Арабский жеребец"/>
+		<text name="fillType_horse_quarter_horse" text="Американская квортерхорс кобыла"/>
+		<text name="fillType_stallion_quarter_horse" text="Американский квортерхорс жеребец"/>
+		<text name="fillType_horse_friesian" text="Фризская кобыла"/>
+		<text name="fillType_stallion_friesian" text="Фризский жеребец"/>
+		<text name="fillType_horse_haflinger" text="Хафлингер кобыла"/>
+		<text name="fillType_stallion_haflinger" text="Хафлингер жеребец"/>
+		<text name="fillType_horse_clydesdale" text="Клейдесдаль кобыла"/>
+		<text name="fillType_stallion_clydesdale" text="Клейдесдаль жеребец"/>
+		<text name="fillType_horse_shire" text="Шайр кобыла"/>
+		<text name="fillType_stallion_shire" text="Шайр жеребец"/>
+		<text name="fillType_horse_percheron" text="Першерон кобыла"/>
+		<text name="fillType_stallion_percheron" text="Першерон жеребец"/>
 		<!-- Donkeys: breed names, breed info, fill type titles (JENNY_* = jenny, JACK_* = jack) -->
 		<text name="breed_irish_donkey" text="Ирландский осёл"/>
 		<text name="breed_desc_irish_donkey" text="Осёл ирландских ферм - небольшой, выносливый, довольствуется скудным пастбищем. Чаще серый с тёмным крестом на плечах. Не для езды."/>
-		<text name="fillType_jenny_irish" text="Ирландский осёл (ослица)"/>
-		<text name="fillType_jack_irish" text="Ирландский осёл (осёл)"/>
+		<text name="fillType_jenny_irish" text="Ирландская ослица"/>
+		<text name="fillType_jack_irish" text="Ирландский осёл"/>
 		<text name="breed_poitou_donkey" text="Пуатуский осёл"/>
 		<text name="breed_desc_poitou_donkey" text="Редкий гигантский осёл с запада Франции: длинная косматая шерсть, большая голова, крепкий костяк. Дорогой. Не для езды."/>
-		<text name="fillType_jenny_poitou" text="Пуатуский осёл (ослица)"/>
-		<text name="fillType_jack_poitou" text="Пуатуский осёл (осёл)"/>
+		<text name="fillType_jenny_poitou" text="Пуатуская ослица"/>
+		<text name="fillType_jack_poitou" text="Пуатуский осёл"/>
 		<!-- Donkeys: their purchase-menu lines -->
 		<text name="hb_donkeyFeed" text="Ослы любят сено, овёс и сорго."/>
 		<text name="hb_donkeySale" text="На ослах не ездят: здоровый и чистый осёл продаётся по полной цене."/>
